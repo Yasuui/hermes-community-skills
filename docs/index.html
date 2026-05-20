@@ -1,190 +1,152 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hermes Community Skills - Supercharge your AI assistant</title>
-    <meta name="description" content="Discover and install skills to supercharge your AI assistant. 104 skills across 18 categories.">
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%235e6ad2'%3e%3cpath d='M12 2L15.09 8.26L22 9L17 14L18.18 21L12 17.77L5.82 21L7 14L2 9L8.91 8.26L12 2Z'/%3e%3c/svg%3e">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Community-authored Hermes skills in a clean table view with fast install and remove commands.">
+  <meta name="keywords" content="Hermes, skills, community, install, remove, agent, Yasuui">
+  <meta name="author" content="Yasuui">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="Hermes Community Skills">
+  <meta property="og:description" content="Community-authored Hermes skills in a clean table view.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://yasuui.github.io/hermes-community-skills/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Hermes Community Skills">
+  <meta name="twitter:description" content="Community-authored Hermes skills in a clean table view.">
+  <meta name="theme-color" content="#07080a">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+  <title>Hermes Community Skills — Community table</title>
+  <link rel="stylesheet" href="/style.css">
 </head>
-<body>
-    <!-- Navigation -->
-    <nav class="nav" id="nav">
-        <div class="nav-content">
-            <div class="nav-left">
-                <h1 class="nav-logo">Hermes Skills</h1>
-            </div>
-            <div class="nav-right">
-                <a href="#browse" class="nav-link">Browse</a>
-                <a href="#install" class="nav-link">Install</a>
-                <a href="https://github.com/Yasuui/hermes-community-skills" target="_blank" rel="noopener" class="nav-link">GitHub</a>
-                <button class="search-trigger" id="searchTrigger" title="Search skills (⌘K)">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <circle cx="11" cy="11" r="8"/>
-                        <path d="m21 21-4.35-4.35"/>
-                    </svg>
-                    <span class="search-shortcut">⌘K</span>
-                </button>
-            </div>
-        </div>
-    </nav>
-
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="hero-glow"></div>
-        <div class="hero-content">
-            <h1 class="hero-title">Hermes Community Skills</h1>
-            <p class="hero-subtitle">Discover and install skills to supercharge your AI assistant. <span id="skillCount">104 skills</span> across <span id="categoryCount">18 categories</span>.</p>
-
-            <div class="hero-stats">
-                <div class="stat-card">
-                    <div class="stat-number" id="statSkills">104</div>
-                    <div class="stat-label">Skills</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-number" id="statCategories">18</div>
-                    <div class="stat-label">Categories</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-number">1</div>
-                    <div class="stat-label">Command Install</div>
-                </div>
-            </div>
-
-            <div class="hero-actions">
-                <button class="btn btn-primary" onclick="document.getElementById('browse').scrollIntoView({behavior: 'smooth'})">Browse Skills</button>
-                <a href="https://github.com/Yasuui/hermes-community-skills" target="_blank" rel="noopener" class="btn btn-ghost">View on GitHub</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Browse Section -->
-    <section class="browse" id="browse">
-        <div class="container">
-            <!-- Filters -->
-            <div class="filters">
-                <div class="search-container">
-                    <div class="search-input-wrapper">
-                        <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <circle cx="11" cy="11" r="8"/>
-                            <path d="m21 21-4.35-4.35"/>
-                        </svg>
-                        <input type="text" class="search-input" id="searchInput" placeholder="Search skills...">
-                        <button class="search-clear" id="searchClear" title="Clear search" style="display: none;">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <line x1="18" y1="6" x2="6" y2="18"/>
-                                <line x1="6" y1="6" x2="18" y2="18"/>
-                            </svg>
-                        </button>
-                    </div>
-                </div>
-
-                <div class="categories-container">
-                    <div class="categories-scroll" id="categories">
-                        <!-- Categories will be populated by JS -->
-                    </div>
-                </div>
-
-                <div class="results-count" id="resultsCount">
-                    <span id="resultText">Loading skills...</span>
-                </div>
-            </div>
-
-            <!-- Skills Grid -->
-            <div class="skills-grid" id="skillsGrid">
-                <!-- Skills will be populated by JS -->
-            </div>
-
-            <!-- Empty State -->
-            <div class="empty-state" id="emptyState" style="display: none;">
-                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                    <circle cx="11" cy="11" r="8"/>
-                    <path d="m21 21-4.35-4.35"/>
-                </svg>
-                <h3>No skills found</h3>
-                <p>Try adjusting your search or category filter</p>
-                <button class="btn btn-ghost" onclick="clearAllFilters()">Clear filters</button>
-            </div>
-
-            <!-- Loading State -->
-            <div class="loading-state" id="loadingState">
-                <div class="loading-spinner"></div>
-                <p>Loading skills...</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Install Section -->
-    <section class="install" id="install">
-        <div class="container">
-            <h2 class="section-title">Install any skill in one command</h2>
-            <p class="section-subtitle">Get started with Hermes Community Skills in seconds</p>
-
-            <div class="install-steps">
-                <div class="install-step">
-                    <div class="step-number">1</div>
-                    <div class="step-content">
-                        <h3 class="step-title">Browse</h3>
-                        <p class="step-description">Find a skill from the collection above that fits your needs</p>
-                    </div>
-                </div>
-
-                <div class="install-step">
-                    <div class="step-number">2</div>
-                    <div class="step-content">
-                        <h3 class="step-title">Install</h3>
-                        <p class="step-description">Copy the install command and run it in your terminal</p>
-                    </div>
-                </div>
-
-                <div class="install-step">
-                    <div class="step-number">3</div>
-                    <div class="step-content">
-                        <h3 class="step-title">Activate</h3>
-                        <p class="step-description">Restart Hermes and start using your new skills immediately</p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="install-example">
-                <div class="code-block">
-                    <div class="code-header">
-                        <span class="code-language">Terminal</span>
-                        <button class="copy-btn" onclick="copyToClipboard('hermes skill install apple-notes')" title="Copy command">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
-                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
-                            </svg>
-                        </button>
-                    </div>
-                    <code>hermes skill install apple-notes</code>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <p class="footer-text">Hermes Community Skills — Open source AI skills marketplace</p>
-                <a href="https://github.com/Yasuui/hermes-community-skills" target="_blank" rel="noopener" class="footer-link">GitHub</a>
-            </div>
-        </div>
-    </footer>
-
-    <!-- Toast Notification -->
-    <div class="toast" id="toast">
-        <div class="toast-content">
-            <svg class="toast-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polyline points="20,6 9,17 4,12"/>
-            </svg>
-            <span class="toast-message"></span>
-        </div>
+<body class="page page--community" data-page="community" data-catalog="/data/community.json" data-managed-label="Hermes-managed">
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a class="brand" href="/" aria-label="Hermes Community Skills home">
+        <span class="brand__mark" aria-hidden="true">⚡</span>
+        <span class="brand__text">Hermes Skills</span>
+      </a>
+      <nav class="tabs" aria-label="Skill catalog sections">
+        <a class="tab tab--active" href="/" aria-current="page">Community</a>
+        <a class="tab" href="/built-in/">Hermes-managed</a>
+        <a class="tab" href="https://github.com/Yasuui/hermes-community-skills" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
     </div>
+  </header>
 
-    <script src="app.js"></script>
+  <main class="skills-shell">
+    <section class="hero">
+      <div class="hero__copy">
+        <p class="eyebrow">Community first</p>
+        <h1>Hermes Community Skills</h1>
+        <p class="hero__lede">
+          Skills made here by Yasuui and contributors. The built-in Hermes catalog lives on the other page so there is no more provenance soup.
+        </p>
+        <div class="hero__stats" aria-label="Community catalog stats">
+          <article class="stat-card">
+            <span id="statTotalValue" class="stat-card__value">—</span>
+            <span id="statTotalLabel" class="stat-card__label">Skills</span>
+          </article>
+          <article class="stat-card">
+            <span id="statCategoryValue" class="stat-card__value">—</span>
+            <span id="statCategoryLabel" class="stat-card__label">Categories</span>
+          </article>
+          <article class="stat-card">
+            <span id="statExtraValue" class="stat-card__value">—</span>
+            <span id="statExtraLabel" class="stat-card__label">Tested</span>
+          </article>
+        </div>
+      </div>
+
+      <aside class="hero__aside">
+        <div class="note-card">
+          <h2>What "tested" means</h2>
+          <p>Community skills get a visible tested badge. Today that means schema and docs were validated; runtime execution is not claimed unless the badge says so.</p>
+        </div>
+        <div class="note-card note-card--soft">
+          <h2>Remove fast</h2>
+          <p>Every community row includes copy buttons for install and remove, plus a dialog with the manual fallback if you copied the skill into a profile by hand.</p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="toolbar" aria-label="Search and filters">
+      <label class="search" for="searchInput">
+        <span class="search__icon" aria-hidden="true">⌕</span>
+        <input id="searchInput" type="search" class="search__input" placeholder="Search community skills" autocomplete="off" spellcheck="false">
+      </label>
+      <button id="clearFilters" class="button button--ghost" type="button">Clear</button>
+      <div id="categoryFilters" class="chips" role="tablist" aria-label="Filter by category"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="community-title">
+      <div class="panel__header">
+        <div>
+          <h2 id="community-title">Community skills</h2>
+          <p id="resultText" class="panel__subtle">Loading community catalog…</p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="skills-table">
+          <thead>
+            <tr>
+              <th scope="col">Skill</th>
+              <th scope="col">Creator</th>
+              <th scope="col">Category</th>
+              <th scope="col">Tested</th>
+              <th scope="col">Install</th>
+              <th scope="col">Remove</th>
+            </tr>
+          </thead>
+          <tbody id="skillsBody"></tbody>
+        </table>
+      </div>
+
+      <div id="emptyState" class="empty-state" hidden>
+        <p>No community skills match your search.</p>
+      </div>
+    </section>
+
+    <section class="panel panel--help">
+      <div class="panel__header">
+        <div>
+          <h2>Quick removal commands</h2>
+          <p class="panel__subtle">Copy these when you want to remove a community skill without hunting through menus.</p>
+        </div>
+      </div>
+      <div class="command-grid">
+        <button class="command-card" type="button" data-command="hermes skills uninstall &lt;skill-name&gt;">
+          <span class="command-card__label">Terminal</span>
+          <code>hermes skills uninstall &lt;skill-name&gt;</code>
+        </button>
+        <button class="command-card" type="button" data-command="rm -rf ~/.hermes/profiles/&lt;profile&gt;/skills/community/&lt;skill-name&gt;">
+          <span class="command-card__label">Manual copy</span>
+          <code>rm -rf ~/.hermes/profiles/&lt;profile&gt;/skills/community/&lt;skill-name&gt;</code>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="skillDialog" class="skill-dialog">
+    <form method="dialog" class="skill-dialog__shell">
+      <div class="skill-dialog__header">
+        <div>
+          <p class="eyebrow">Skill details</p>
+          <h2 id="skillDialogTitle">Skill</h2>
+        </div>
+        <button class="icon-button" type="submit" value="close" aria-label="Close dialog">×</button>
+      </div>
+      <div id="skillDialogBody" class="skill-dialog__body"></div>
+    </form>
+  </dialog>
+
+  <footer class="footer">
+    <span>Hermes Community Skills</span>
+    <span>Creator attribution: @Yasuui</span>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+  <script src="/app.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,56 @@
+{
+  "name": "hermes-community-skills",
+  "version": "1.1.0",
+  "description": "Community-curated skills directory for Hermes Agent — discover, share, and install skills beyond the built-in catalog.",
+  "repository": "https://github.com/Yasuui/hermes-community-skills",
+  "website": "https://Yasuui.github.io/hermes-community-skills",
+  "skills": {
+    "featured": [
+      "playwright-screen-recorder",
+      "hermes-admin-inspection",
+      "daily-debrief-alpha",
+      "daily-note-generator"
+    ],
+    "count": 4,
+    "managed_count": 105,
+    "built-in": [],
+    "community": [
+      {
+        "name": "playwright-screen-recorder",
+        "author": "Yasuui",
+        "category": "media",
+        "description": "Record browser UX flows and cinematic product demos — no vision model needed.",
+        "tags": ["playwright", "recording", "browser", "qa", "demo"],
+        "tested": "schema-only",
+        "tested_note": "Frontmatter and docs validated; no runtime execution."
+      },
+      {
+        "name": "hermes-admin-inspection",
+        "author": "Yasuui",
+        "category": "devops",
+        "description": "Inspect, audit, and troubleshoot Hermes Agent profiles, memory storage, and installation layout.",
+        "tags": ["devops", "administration", "inspection", "troubleshooting"],
+        "tested": "schema-only",
+        "tested_note": "Frontmatter and docs validated; no runtime execution."
+      },
+      {
+        "name": "daily-debrief-alpha",
+        "author": "Yasuui",
+        "category": "productivity",
+        "description": "Morning briefing: session rehash, tech news digest, and alpha opportunity scanning.",
+        "tags": ["briefing", "memory", "morning-routine", "alpha"],
+        "tested": "schema-only",
+        "tested_note": "Frontmatter and docs validated; no runtime execution."
+      },
+      {
+        "name": "daily-note-generator",
+        "author": "Yasuui",
+        "category": "note-taking",
+        "description": "Generates daily notes for wiki-llm with summary, tasks, focus, token usage, and model tracking.",
+        "tags": ["daily", "wiki-llm", "tracking", "automation"],
+        "tested": "schema-only",
+        "tested_note": "Frontmatter and docs validated; no runtime execution."
+      }
+    ]
+  }
+}

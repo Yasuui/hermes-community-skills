@@ -1,472 +1,752 @@
-// Global state
-let allSkills = [];
-let filteredSkills = [];
-let currentCategory = 'All';
-let currentSearch = '';
+'use strict';
 
-// Category color mapping for consistent styling
+const pageMode = document.body?.dataset?.page || 'community';
+const catalogPath = document.body?.dataset?.catalog || '/data/community.json';
+const managedLabel = document.body?.dataset?.managedLabel || 'Hermes-managed';
+
 const categoryColors = {
-  'apple': '#007AFF',
-  'development': '#5AC8FA',
-  'productivity': '#34C759',
-  'communication': '#FF9F0A',
-  'media': '#FF2D92',
-  'system': '#8E8E93',
-  'database': '#AF52DE',
-  'cloud': '#FF3B30',
-  'security': '#FF9500',
-  'automation': '#30D158',
-  'monitoring': '#64D2FF',
-  'ai': '#BF5AF2',
-  'web': '#5856D6',
-  'mobile': '#FF2D92',
-  'finance': '#32D74B',
-  'analytics': '#007AFF',
-  'design': '#FF9F0A',
-  'education': '#5AC8FA'
+  apple: '#4AA3FF',
+  development: '#63D2FF',
+  productivity: '#34D399',
+  communication: '#F59E0B',
+  media: '#F472B6',
+  system: '#9CA3AF',
+  database: '#A78BFA',
+  cloud: '#FB7185',
+  security: '#F97316',
+  automation: '#22C55E',
+  monitoring: '#38BDF8',
+  ai: '#C084FC',
+  web: '#818CF8',
+  mobile: '#FB7185',
+  finance: '#86EFAC',
+  analytics: '#60A5FA',
+  design: '#FBBF24',
+  education: '#5EEAD4',
+  devops: '#67E8F9',
+  note_taking: '#A3E635',
+  'note-taking': '#A3E635',
+  social_media: '#F9A8D4',
+  'social-media': '#F9A8D4',
+  research: '#38BDF8',
+  gaming: '#FDBA74',
+  github: '#7DD3FC'
 };
 
-// Utility functions
-function debounce(func, wait) {
-  let timeout;
-  return function executedFunction(...args) {
-    const later = () => {
-      clearTimeout(timeout);
-      func(...args);
-    };
-    clearTimeout(timeout);
-    timeout = setTimeout(later, wait);
+const tierOrder = {
+  official: 0,
+  proven: 1,
+  'secure-reviewed': 2,
+  community: 3,
+  '': 4
+};
+
+const tierMeta = {
+  official: { label: 'Official', className: 'badge badge--official' },
+  proven: { label: 'Proven', className: 'badge badge--proven' },
+  'secure-reviewed': { label: 'Secure', className: 'badge badge--secure' },
+  community: { label: 'Community', className: 'badge badge--community' }
+};
+
+const state = {
+  skills: [],
+  filteredSkills: [],
+  search: '',
+  category: 'All',
+  featured: new Set(),
+  categories: []
+};
+
+function cleanString(value) {
+  if (typeof value !== 'string') return '';
+  return value.replace(/<[^>]*>/g, '').trim();
+}
+
+function escapeCommand(value) {
+  return cleanString(String(value));
+}
+
+function createEl(tag, options = {}, children = []) {
+  const el = document.createElement(tag);
+
+  if (options.className) el.className = options.className;
+  if (options.text !== undefined) el.textContent = options.text;
+  if (options.title) el.title = options.title;
+  if (options.type) el.type = options.type;
+  if (options.value) el.value = options.value;
+  if (options.href) el.href = options.href;
+  if (options.target) el.target = options.target;
+  if (options.rel) el.rel = options.rel;
+  if (options.role) el.setAttribute('role', options.role);
+
+  if (options.attrs) {
+    for (const [key, value] of Object.entries(options.attrs)) {
+      if (value !== undefined && value !== null) {
+        el.setAttribute(key, String(value));
+      }
+    }
+  }
+
+  if (options.dataset) {
+    for (const [key, value] of Object.entries(options.dataset)) {
+      if (value !== undefined && value !== null) {
+        el.dataset[key] = String(value);
+      }
+    }
+  }
+
+  for (const child of children) {
+    if (child === null || child === undefined) continue;
+    if (Array.isArray(child)) {
+      for (const nested of child) {
+        if (nested !== null && nested !== undefined) el.appendChild(nested);
+      }
+      continue;
+    }
+    el.appendChild(child);
+  }
+
+  return el;
+}
+
+function createBadge(label, className, title) {
+  return createEl('span', {
+    className,
+    text: label,
+    title
+  });
+}
+
+function createCategoryBadge(category) {
+  const normalized = cleanString(category || 'general') || 'general';
+  const color = categoryColors[normalized] || categoryColors[normalized.toLowerCase()] || '#64748B';
+  const badge = createEl('span', {
+    className: 'category-pill',
+    text: normalized.replace(/_/g, '-').replace(/\b\w/g, (m) => m.toUpperCase())
+  });
+  badge.style.setProperty('--pill-color', color);
+  return badge;
+}
+
+function commandText(kind, skill) {
+  const name = cleanString(skill.name);
+  if (pageMode === 'community') {
+    if (kind === 'install') {
+      return `hermes skills install https://raw.githubusercontent.com/Yasuui/hermes-community-skills/main/skills/community/${encodeURIComponent(name)}/SKILL.md`;
+    }
+    if (kind === 'remove') {
+      return `hermes skills uninstall ${name}`;
+    }
+    return `rm -rf ~/.hermes/profiles/<profile>/skills/community/${name}`;
+  }
+
+  if (kind === 'use') {
+    return `/skill ${name}`;
+  }
+  return `hermes skills inspect ${name}`;
+}
+
+async function copyText(text) {
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(text);
+      showToast('Copied to clipboard');
+      return true;
+    }
+  } catch (error) {
+    console.warn('Clipboard API copy failed, falling back', error);
+  }
+
+  try {
+    const fallback = document.createElement('textarea');
+    fallback.value = text;
+    fallback.setAttribute('readonly', '');
+    fallback.style.position = 'fixed';
+    fallback.style.opacity = '0';
+    fallback.style.pointerEvents = 'none';
+    document.body.appendChild(fallback);
+    fallback.select();
+    const ok = document.execCommand('copy');
+    document.body.removeChild(fallback);
+    if (ok) {
+      showToast('Copied to clipboard');
+      return true;
+    }
+  } catch (fallbackError) {
+    console.error('Clipboard copy failed', fallbackError);
+  }
+
+  showToast('Copy failed', 'error');
+  return false;
+}
+
+let toastTimer = null;
+function showToast(message, type = 'success') {
+  const toast = document.getElementById('toast');
+  if (!toast) return;
+
+  if (toastTimer) clearTimeout(toastTimer);
+  toast.textContent = message;
+  toast.dataset.type = type;
+  toast.hidden = false;
+  toast.classList.add('toast--show');
+
+  toastTimer = setTimeout(() => {
+    toast.classList.remove('toast--show');
+    setTimeout(() => {
+      toast.hidden = true;
+    }, 180);
+  }, 2200);
+}
+
+function validateSkill(skill) {
+  if (!skill || typeof skill !== 'object') return false;
+
+  const baseRequired = pageMode === 'community'
+    ? ['name', 'category', 'description', 'author']
+    : ['name', 'category', 'description', 'tier'];
+
+  for (const field of baseRequired) {
+    if (typeof skill[field] !== 'string' || cleanString(skill[field]) === '') {
+      console.warn(`Rejected skill ${skill.name || '?'}: missing ${field}`);
+      return false;
+    }
+  }
+
+  if (skill.tags !== undefined && !Array.isArray(skill.tags)) {
+    console.warn(`Rejected skill ${skill.name || '?'}: tags must be an array`);
+    return false;
+  }
+
+  if (pageMode === 'managed' && skill.tier && !(skill.tier in tierMeta)) {
+    console.warn(`Rejected skill ${skill.name || '?'}: invalid tier ${skill.tier}`);
+    return false;
+  }
+
+  return true;
+}
+
+function normalizeSkill(skill) {
+  return {
+    name: cleanString(skill.name),
+    category: cleanString(skill.category),
+    description: cleanString(skill.description),
+    author: cleanString(skill.author || ''),
+    tier: cleanString(skill.tier || ''),
+    tags: Array.isArray(skill.tags) ? skill.tags.map((tag) => cleanString(String(tag))).filter(Boolean) : [],
+    tested: cleanString(skill.tested || ''),
+    tested_note: cleanString(skill.tested_note || skill.testedNote || ''),
+    featured: false
   };
 }
 
-function capitalizeFirst(str) {
-  return str.charAt(0).toUpperCase() + str.slice(1);
-}
-
-function slugify(str) {
-  return str.toLowerCase().replace(/[^a-z0-9]+/g, '-');
-}
-
-// Toast notification
-function showToast(message, type = 'success') {
-  const toast = document.getElementById('toast');
-  const toastMessage = toast.querySelector('.toast-message');
-  const toastIcon = toast.querySelector('.toast-icon');
-
-  toastMessage.textContent = message;
-
-  // Update icon based on type
-  if (type === 'success') {
-    toastIcon.innerHTML = '<polyline points="20,6 9,17 4,12"/>';
-  } else {
-    toastIcon.innerHTML = '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>';
-  }
-
-  toast.classList.add('show');
-
-  setTimeout(() => {
-    toast.classList.remove('show');
-  }, 3000);
-}
-
-// Copy to clipboard with toast feedback
-async function copyToClipboard(text) {
-  try {
-    await navigator.clipboard.writeText(text);
-    showToast('Install command copied to clipboard!');
-    return true;
-  } catch (err) {
-    console.error('Failed to copy text: ', err);
-    showToast('Failed to copy command', 'error');
-    return false;
-  }
-}
-
-// Fetch skills data
-async function fetchSkills() {
-  const loadingState = document.getElementById('loadingState');
-  const skillsGrid = document.getElementById('skillsGrid');
+async function loadCatalog() {
+  const loadingState = document.getElementById('resultText');
   const emptyState = document.getElementById('emptyState');
 
   try {
-    loadingState.style.display = 'block';
-    skillsGrid.style.display = 'none';
-    emptyState.style.display = 'none';
+    if (loadingState) loadingState.textContent = 'Loading catalog…';
+    if (emptyState) emptyState.hidden = true;
 
-    const response = await fetch('./skills/built-in/catalog.json');
-    if (!response.ok) throw new Error(`HTTP ${response.status}: ${response.statusText}`);
-
-    const data = await response.json();
-    const skills = data.skills || [];
-
-    loadingState.style.display = 'none';
-
-    if (skills.length === 0) {
-      emptyState.style.display = 'block';
-      return [];
+    const response = await fetch(catalogPath, { cache: 'no-store' });
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}: ${response.statusText}`);
     }
 
-    return skills;
+    const data = await response.json();
+    const skillContainer = data && typeof data.skills === 'object' && !Array.isArray(data.skills) ? data.skills : null;
+    const rawSkills = Array.isArray(data.skills)
+      ? data.skills
+      : Array.isArray(skillContainer?.community)
+        ? skillContainer.community
+        : Array.isArray(data.community)
+          ? data.community
+          : [];
+    state.featured = new Set(
+      Array.isArray(skillContainer?.featured)
+        ? skillContainer.featured
+        : Array.isArray(data.featured)
+          ? data.featured
+          : []
+    );
 
+    const normalized = [];
+    let rejected = 0;
+
+    for (const skill of rawSkills) {
+      if (!validateSkill(skill)) {
+        rejected += 1;
+        continue;
+      }
+      const item = normalizeSkill(skill);
+      item.featured = state.featured.has(item.name);
+      normalized.push(item);
+    }
+
+    if (rejected > 0) {
+      console.warn(`Rejected ${rejected} malformed skill record(s)`);
+    }
+
+    state.skills = sortSkills(normalized);
+    state.filteredSkills = [...state.skills];
+    state.categories = [...new Set(state.skills.map((skill) => skill.category).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+
+    return {
+      skills: state.skills,
+      categories: state.categories
+    };
   } catch (error) {
-    console.error('Error fetching skills:', error);
-    loadingState.style.display = 'none';
-    emptyState.style.display = 'block';
-    emptyState.querySelector('h3').textContent = 'Failed to load skills';
-    emptyState.querySelector('p').textContent = 'Please check your connection and try again.';
-    return [];
+    console.error('Catalog load failed', error);
+    if (loadingState) loadingState.textContent = 'Failed to load catalog';
+    if (emptyState) {
+      emptyState.hidden = false;
+      emptyState.textContent = 'Unable to load the catalog right now.';
+    }
+    return { skills: [], categories: [] };
   }
 }
 
-// Update statistics in hero
-function updateStats(skills) {
-  const categories = [...new Set(skills.map(skill => skill.category).filter(Boolean))];
+function sortSkills(skills) {
+  return [...skills].sort((left, right) => {
+    if (left.featured !== right.featured) {
+      return left.featured ? -1 : 1;
+    }
 
-  document.getElementById('skillCount').textContent = `${skills.length} skills`;
-  document.getElementById('categoryCount').textContent = `${categories.length} categories`;
-  document.getElementById('statSkills').textContent = skills.length;
-  document.getElementById('statCategories').textContent = categories.length;
+    if (pageMode === 'managed') {
+      const leftRank = tierOrder[left.tier] ?? 9;
+      const rightRank = tierOrder[right.tier] ?? 9;
+      if (leftRank !== rightRank) return leftRank - rightRank;
+    }
+
+    return left.name.localeCompare(right.name);
+  });
 }
 
-// Render category pills
-function renderCategories(skills) {
-  const categoriesContainer = document.getElementById('categories');
-  const categories = [...new Set(skills.map(skill => skill.category).filter(Boolean))].sort();
+function updateStats() {
+  const totalValue = document.getElementById('statTotalValue');
+  const categoryValue = document.getElementById('statCategoryValue');
+  const extraValue = document.getElementById('statExtraValue');
+  const extraLabel = document.getElementById('statExtraLabel');
 
-  const categoryPills = [
-    { name: 'All', value: 'All', count: skills.length }
-  ].concat(
-    categories.map(category => ({
-      name: capitalizeFirst(category),
-      value: category,
-      count: skills.filter(skill => skill.category === category).length
-    }))
+  const total = state.skills.length;
+  const categories = state.categories.length;
+
+  if (totalValue) totalValue.textContent = String(total);
+  if (categoryValue) categoryValue.textContent = String(categories);
+
+  if (pageMode === 'community') {
+    const tested = state.skills.filter((skill) => skill.tested).length;
+    if (extraValue) extraValue.textContent = String(tested);
+    if (extraLabel) extraLabel.textContent = 'Tested';
+  } else {
+    const official = state.skills.filter((skill) => skill.tier === 'official').length;
+    if (extraValue) extraValue.textContent = String(official);
+    if (extraLabel) extraLabel.textContent = 'Official';
+  }
+}
+
+function renderCategoryFilters() {
+  const container = document.getElementById('categoryFilters');
+  if (!container) return;
+
+  container.innerHTML = '';
+
+  const allButton = createEl('button', {
+    className: `chip${state.category === 'All' ? ' chip--active' : ''}`,
+    text: 'All',
+    type: 'button',
+    dataset: { category: 'All' },
+    attrs: { role: 'tab' }
+  }, [createEl('span', { className: 'chip__count', text: ` ${state.skills.length}` })]);
+
+  container.appendChild(allButton);
+
+  const counts = new Map();
+  for (const skill of state.skills) {
+    counts.set(skill.category, (counts.get(skill.category) || 0) + 1);
+  }
+
+  for (const category of state.categories) {
+    const button = createEl('button', {
+      className: `chip${state.category === category ? ' chip--active' : ''}`,
+      text: category.replace(/_/g, '-').replace(/\b\w/g, (m) => m.toUpperCase()),
+      type: 'button',
+      dataset: { category },
+      attrs: { role: 'tab' }
+    }, [createEl('span', { className: 'chip__count', text: ` ${counts.get(category) || 0}` })]);
+
+    const color = categoryColors[category] || categoryColors[category.toLowerCase()] || '#64748B';
+    button.style.setProperty('--pill-color', color);
+    container.appendChild(button);
+  }
+}
+
+function matchesSearch(skill) {
+  if (!state.search) return true;
+  const needle = state.search.toLowerCase();
+  return (
+    skill.name.toLowerCase().includes(needle) ||
+    skill.category.toLowerCase().includes(needle) ||
+    skill.description.toLowerCase().includes(needle) ||
+    skill.author.toLowerCase().includes(needle) ||
+    skill.tags.some((tag) => tag.toLowerCase().includes(needle)) ||
+    skill.tier.toLowerCase().includes(needle) ||
+    skill.tested.toLowerCase().includes(needle)
   );
-
-  categoriesContainer.innerHTML = categoryPills.map(category => `
-    <button class="category-pill ${category.value === currentCategory ? 'active' : ''}"
-            data-category="${category.value}">
-      ${category.name} <span style="opacity: 0.7;">(${category.count})</span>
-    </button>
-  `).join('');
 }
 
-// Render skills grid
-function renderSkillsGrid(skills) {
-  const skillsGrid = document.getElementById('skillsGrid');
-  const loadingState = document.getElementById('loadingState');
+function matchesCategory(skill) {
+  return state.category === 'All' || skill.category === state.category;
+}
+
+function applyFilters() {
+  state.filteredSkills = state.skills.filter((skill) => matchesSearch(skill) && matchesCategory(skill));
+  updateResultsText();
+  renderCategoryFilters();
+  renderTable();
+}
+
+function updateResultsText() {
+  const resultText = document.getElementById('resultText');
+  if (!resultText) return;
+
+  const total = state.skills.length;
+  const showing = state.filteredSkills.length;
+  const label = pageMode === 'community' ? 'community' : managedLabel;
+
+  if (state.search || state.category !== 'All') {
+    resultText.textContent = `Showing ${showing} of ${total} ${label} skills`;
+  } else {
+    resultText.textContent = `${total} ${label} skills available`;
+  }
+}
+
+function renderTable() {
+  const tbody = document.getElementById('skillsBody');
   const emptyState = document.getElementById('emptyState');
+  if (!tbody) return;
 
-  loadingState.style.display = 'none';
+  tbody.innerHTML = '';
 
-  if (skills.length === 0) {
-    skillsGrid.style.display = 'none';
-    emptyState.style.display = 'block';
+  if (state.filteredSkills.length === 0) {
+    if (emptyState) emptyState.hidden = false;
     return;
   }
 
-  emptyState.style.display = 'none';
-  skillsGrid.style.display = 'grid';
+  if (emptyState) emptyState.hidden = true;
 
-  skillsGrid.innerHTML = skills.map((skill, index) => {
-    const categoryColor = categoryColors[skill.category] || '#8E8E93';
-
-    return `
-      <div class="skill-card stagger-animation" style="animation-delay: ${index * 50}ms;">
-        <div class="skill-category" style="background-color: ${categoryColor}1A; color: ${categoryColor}; border-color: ${categoryColor}33;">
-          ${capitalizeFirst(skill.category || 'general')}
-        </div>
-
-        <h3 class="skill-name">${skill.name}</h3>
-
-        <p class="skill-description">${skill.description}</p>
-
-        ${skill.tags && skill.tags.length > 0 ? `
-          <div class="skill-tags">
-            ${skill.tags.slice(0, 3).map(tag => `
-              <span class="skill-tag">${tag}</span>
-            `).join('')}
-            ${skill.tags.length > 3 ? `<span class="skill-tag">+${skill.tags.length - 3}</span>` : ''}
-          </div>
-        ` : ''}
-
-        <div class="skill-footer">
-          <button class="install-btn" onclick="installSkill('${skill.name}')" title="Copy install command">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
-              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
-            </svg>
-            Install
-          </button>
-        </div>
-      </div>
-    `;
-  }).join('');
-
-  // Trigger staggered animations
-  setTimeout(() => {
-    skillsGrid.querySelectorAll('.stagger-animation').forEach((card, index) => {
-      setTimeout(() => {
-        card.style.opacity = '1';
-        card.style.transform = 'translateY(0)';
-      }, index * 50);
-    });
-  }, 100);
+  for (const skill of state.filteredSkills) {
+    tbody.appendChild(pageMode === 'community' ? createCommunityRow(skill) : createManagedRow(skill));
+  }
 }
 
-// Install skill function
-function installSkill(skillName) {
-  const command = `hermes skill install ${skillName}`;
-  copyToClipboard(command);
-}
-
-// Filter skills based on search and category
-function filterSkills() {
-  filteredSkills = allSkills.filter(skill => {
-    const matchesSearch = !currentSearch ||
-      skill.name.toLowerCase().includes(currentSearch.toLowerCase()) ||
-      skill.description.toLowerCase().includes(currentSearch.toLowerCase()) ||
-      (skill.tags && skill.tags.some(tag => tag.toLowerCase().includes(currentSearch.toLowerCase())));
-
-    const matchesCategory = currentCategory === 'All' || skill.category === currentCategory;
-
-    return matchesSearch && matchesCategory;
+function skillNameButton(skill) {
+  const button = createEl('button', {
+    className: 'skill-link',
+    text: skill.name,
+    type: 'button',
+    dataset: { skill: skill.name },
+    title: 'Open skill details'
   });
 
-  updateResultsCount();
-  renderSkillsGrid(filteredSkills);
-  renderCategories(allSkills); // Re-render categories to update active state
+  return button;
 }
 
-// Update results count
-function updateResultsCount() {
-  const resultText = document.getElementById('resultText');
-  const total = allSkills.length;
-  const showing = filteredSkills.length;
+function createCommunityRow(skill) {
+  const row = createEl('tr', {
+    className: skill.featured ? 'row row--featured' : 'row'
+  });
 
-  if (currentSearch || currentCategory !== 'All') {
-    resultText.textContent = `Showing ${showing} of ${total} skills`;
+  const nameCell = createEl('td', { className: 'cell cell--skill', attrs: { 'data-label': 'Skill' } }, [
+    createEl('div', { className: 'skill-stack' }, [
+      createEl('div', { className: 'skill-stack__title' }, [
+        skillNameButton(skill),
+        skill.featured ? createBadge('Featured', 'badge badge--featured') : null
+      ]),
+      createEl('div', { className: 'skill-stack__meta', text: `ID: ${skill.name}` })
+    ])
+  ]);
+
+  const creatorCell = createEl('td', { className: 'cell', attrs: { 'data-label': 'Creator' } }, [
+    createEl('a', {
+      className: 'creator-link',
+      text: `@${skill.author}`,
+      href: `https://github.com/${skill.author}`,
+      target: '_blank',
+      rel: 'noopener noreferrer'
+    })
+  ]);
+
+  const categoryCell = createEl('td', { className: 'cell', attrs: { 'data-label': 'Category' } }, [createCategoryBadge(skill.category)]);
+
+  const testedBadge = createBadge(formatTestedLabel(skill.tested), skill.tested ? 'badge badge--tested' : 'badge badge--muted');
+  const testedMeta = skill.tested_note
+    ? createEl('div', { className: 'cell__meta', text: skill.tested_note })
+    : createEl('div', { className: 'cell__meta', text: 'No runtime test recorded' });
+  const testedCell = createEl('td', { className: 'cell cell--tested', attrs: { 'data-label': 'Tested' } }, [testedBadge, testedMeta]);
+
+  const installCell = createEl('td', { className: 'cell cell--action', attrs: { 'data-label': 'Install' } }, [
+    commandButton('Copy install', commandText('install', skill), 'primary')
+  ]);
+
+  const removeCell = createEl('td', { className: 'cell cell--action', attrs: { 'data-label': 'Remove' } }, [
+    commandButton('Copy remove', commandText('remove', skill), 'secondary')
+  ]);
+
+  row.append(nameCell, creatorCell, categoryCell, testedCell, installCell, removeCell);
+  return row;
+}
+
+function createManagedRow(skill) {
+  const row = createEl('tr', {
+    className: skill.featured ? 'row row--featured' : 'row'
+  });
+
+  const nameCell = createEl('td', { className: 'cell cell--skill', attrs: { 'data-label': 'Skill' } }, [
+    createEl('div', { className: 'skill-stack' }, [
+      createEl('div', { className: 'skill-stack__title' }, [
+        skillNameButton(skill),
+        skill.featured ? createBadge('Featured', 'badge badge--featured') : null
+      ]),
+      createEl('div', { className: 'skill-stack__meta', text: `ID: ${skill.name}` })
+    ])
+  ]);
+
+  const categoryCell = createEl('td', { className: 'cell', attrs: { 'data-label': 'Category' } }, [createCategoryBadge(skill.category)]);
+
+  const tierMetaInfo = tierMeta[skill.tier] || tierMeta.community;
+  const tierCell = createEl('td', { className: 'cell', attrs: { 'data-label': 'Tier' } }, [createBadge(tierMetaInfo.label, tierMetaInfo.className)]);
+
+  const sourceCell = createEl('td', { className: 'cell', attrs: { 'data-label': 'Source' } }, [
+    createEl('span', { className: 'source-pill', text: 'Hermes Agent' })
+  ]);
+
+  const useCell = createEl('td', { className: 'cell cell--action', attrs: { 'data-label': 'Use' } }, [
+    commandButton('Copy prompt', commandText('use', skill), 'primary')
+  ]);
+
+  const inspectCell = createEl('td', { className: 'cell cell--action', attrs: { 'data-label': 'Inspect' } }, [
+    commandButton('Copy inspect', commandText('inspect', skill), 'secondary')
+  ]);
+
+  row.append(nameCell, categoryCell, tierCell, sourceCell, useCell, inspectCell);
+  return row;
+}
+
+function formatTestedLabel(value) {
+  if (!value) return 'Not tested';
+  if (value === 'schema-only') return 'Schema only';
+  if (value === 'runtime') return 'Runtime tested';
+  return value.replace(/-/g, ' ').replace(/\b\w/g, (m) => m.toUpperCase());
+}
+
+function commandButton(label, command, variant = 'secondary') {
+  return createEl('button', {
+    className: `action-button action-button--${variant}`,
+    text: label,
+    type: 'button',
+    dataset: { command },
+    title: command
+  });
+}
+
+function openSkillDialog(skill) {
+  const dialog = document.getElementById('skillDialog');
+  const title = document.getElementById('skillDialogTitle');
+  const body = document.getElementById('skillDialogBody');
+  if (!dialog || !title || !body) return;
+
+  title.textContent = skill.name;
+  body.innerHTML = '';
+
+  body.appendChild(createEl('p', { className: 'skill-dialog__description', text: skill.description }));
+
+  const metaGrid = createEl('div', { className: 'skill-dialog__meta' });
+  if (pageMode === 'community') {
+    metaGrid.append(
+      createMetaTile('Creator', `@${skill.author}`),
+      createMetaTile('Category', skill.category),
+      createMetaTile('Tested', formatTestedLabel(skill.tested))
+    );
   } else {
-    resultText.textContent = `${total} skills available`;
+    metaGrid.append(
+      createMetaTile('Category', skill.category),
+      createMetaTile('Tier', tierMeta[skill.tier]?.label || skill.tier),
+      createMetaTile('Source', 'Hermes Agent')
+    );
+  }
+  body.appendChild(metaGrid);
+
+  if (skill.tags.length > 0) {
+    const tagWrap = createEl('div', { className: 'skill-dialog__tags' });
+    for (const tag of skill.tags) {
+      tagWrap.appendChild(createBadge(tag, 'badge badge--tag'));
+    }
+    body.appendChild(createEl('div', { className: 'skill-dialog__section' }, [
+      createEl('h3', { text: 'Tags' }),
+      tagWrap
+    ]));
+  }
+
+  const commands = createEl('div', { className: 'skill-dialog__commands' });
+  if (pageMode === 'community') {
+    commands.append(
+      createCommandBlock('Install', commandText('install', skill)),
+      createCommandBlock('Remove', commandText('remove', skill)),
+      createCommandBlock('Manual fallback', commandText('manual-remove', skill))
+    );
+
+    body.appendChild(createEl('div', { className: 'skill-dialog__section' }, [
+      createEl('h3', { text: 'Remove options' }),
+      createEl('p', { className: 'skill-dialog__note', text: 'Use the hub uninstall command first. If the skill was copied manually, remove the local folder instead.' }),
+      commands
+    ]));
+
+    if (skill.tested_note) {
+      body.appendChild(createEl('p', { className: 'skill-dialog__note skill-dialog__note--strong', text: skill.tested_note }));
+    }
+  } else {
+    commands.append(
+      createCommandBlock('Invoke in-session', commandText('use', skill)),
+      createCommandBlock('Inspect in terminal', commandText('inspect', skill))
+    );
+
+    body.appendChild(createEl('div', { className: 'skill-dialog__section' }, [
+      createEl('h3', { text: 'Use it' }),
+      createEl('p', { className: 'skill-dialog__note', text: 'Built-in skills do not need installation. Use the quick prompt to load them in Hermes, or inspect the packaged instructions.' }),
+      commands
+    ]));
+  }
+
+  if (typeof dialog.showModal === 'function') {
+    dialog.showModal();
+  } else {
+    dialog.setAttribute('open', '');
   }
 }
 
-// Clear all filters
-function clearAllFilters() {
-  currentCategory = 'All';
-  currentSearch = '';
-
-  const searchInput = document.getElementById('searchInput');
-  const searchClear = document.getElementById('searchClear');
-
-  searchInput.value = '';
-  searchClear.style.display = 'none';
-
-  filterSkills();
+function createMetaTile(label, value) {
+  return createEl('div', { className: 'meta-tile' }, [
+    createEl('span', { className: 'meta-tile__label', text: label }),
+    createEl('span', { className: 'meta-tile__value', text: value })
+  ]);
 }
 
-// Setup search functionality
+function createCommandBlock(label, command) {
+  const code = createEl('code', { text: command });
+  const button = createEl('button', {
+    className: 'button button--ghost button--small',
+    text: 'Copy',
+    type: 'button',
+    dataset: { command }
+  });
+
+  return createEl('div', { className: 'command-block' }, [
+    createEl('div', { className: 'command-block__label', text: label }),
+    createEl('div', { className: 'command-block__row' }, [code, button])
+  ]);
+}
+
 function setupSearch() {
-  const searchInput = document.getElementById('searchInput');
-  const searchTrigger = document.getElementById('searchTrigger');
-  const searchClear = document.getElementById('searchClear');
+  const input = document.getElementById('searchInput');
+  const clearButton = document.getElementById('clearFilters');
 
-  // Debounced search
-  const debouncedSearch = debounce((value) => {
-    currentSearch = value.trim();
-    filterSkills();
-  }, 300);
-
-  // Search input events
-  searchInput.addEventListener('input', (e) => {
-    const value = e.target.value;
-    debouncedSearch(value);
-
-    // Show/hide clear button
-    searchClear.style.display = value ? 'block' : 'none';
-  });
-
-  // Clear search
-  searchClear.addEventListener('click', () => {
-    searchInput.value = '';
-    searchInput.focus();
-    searchClear.style.display = 'none';
-    currentSearch = '';
-    filterSkills();
-  });
-
-  // Search trigger button
-  searchTrigger.addEventListener('click', () => {
-    searchInput.focus();
-  });
-
-  // Keyboard shortcut (Cmd/Ctrl + K)
-  document.addEventListener('keydown', (e) => {
-    if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
-      e.preventDefault();
-      searchInput.focus();
-    }
-  });
-}
-
-// Setup category filtering
-function setupCategoryFilters() {
-  document.addEventListener('click', (e) => {
-    const pill = e.target.closest('.category-pill');
-    if (pill) {
-      const category = pill.getAttribute('data-category');
-
-      // Update current category
-      currentCategory = category;
-
-      // Update active state
-      document.querySelectorAll('.category-pill').forEach(p => {
-        p.classList.remove('active');
-      });
-      pill.classList.add('active');
-
-      // Filter skills
-      filterSkills();
-    }
-  });
-}
-
-// Setup smooth scrolling for navigation
-function setupSmoothScrolling() {
-  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-      e.preventDefault();
-      const target = document.querySelector(this.getAttribute('href'));
-      if (target) {
-        const offsetTop = target.offsetTop - 80; // Account for sticky nav
-        window.scrollTo({
-          top: offsetTop,
-          behavior: 'smooth'
-        });
-      }
+  if (input) {
+    input.addEventListener('input', (event) => {
+      state.search = cleanString(event.target.value);
+      applyFilters();
     });
-  });
-}
+  }
 
-// Setup sticky navigation
-function setupStickyNav() {
-  const nav = document.getElementById('nav');
-  let lastScrollTop = 0;
-
-  window.addEventListener('scroll', () => {
-    const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-
-    // Add backdrop blur effect on scroll
-    if (scrollTop > 50) {
-      nav.style.backdropFilter = 'blur(12px)';
-      nav.style.backgroundColor = 'rgba(8, 9, 10, 0.8)';
-    } else {
-      nav.style.backdropFilter = 'blur(0px)';
-      nav.style.backgroundColor = 'var(--bg-page)';
-    }
-
-    lastScrollTop = scrollTop;
-  });
-}
-
-// Setup keyboard navigation
-function setupKeyboardNavigation() {
-  document.addEventListener('keydown', (e) => {
-    // Escape key clears search
-    if (e.key === 'Escape') {
-      const searchInput = document.getElementById('searchInput');
-      if (document.activeElement === searchInput && searchInput.value) {
-        clearAllFilters();
-      }
-    }
-  });
-}
-
-// Setup intersection observer for animations
-function setupScrollAnimations() {
-  const observerOptions = {
-    threshold: 0.1,
-    rootMargin: '0px 0px -50px 0px'
-  };
-
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('fade-in');
-      }
+  if (clearButton) {
+    clearButton.addEventListener('click', () => {
+      state.search = '';
+      state.category = 'All';
+      if (input) input.value = '';
+      applyFilters();
     });
-  }, observerOptions);
-
-  // Observe hero stats and install steps
-  document.querySelectorAll('.stat-card, .install-step').forEach(el => {
-    observer.observe(el);
-  });
-}
-
-// Error handling for failed operations
-function handleError(error, context) {
-  console.error(`Error in ${context}:`, error);
-  showToast(`Something went wrong: ${error.message}`, 'error');
-}
-
-// Initialize the application
-async function initializeApp() {
-  try {
-    // Show loading state
-    document.getElementById('loadingState').style.display = 'block';
-
-    // Fetch skills data
-    allSkills = await fetchSkills();
-    filteredSkills = [...allSkills];
-
-    if (allSkills.length === 0) {
-      return; // Error state already handled in fetchSkills
-    }
-
-    // Update statistics
-    updateStats(allSkills);
-
-    // Render initial state
-    renderCategories(allSkills);
-    renderSkillsGrid(filteredSkills);
-    updateResultsCount();
-
-    // Setup all functionality
-    setupSearch();
-    setupCategoryFilters();
-    setupSmoothScrolling();
-    setupStickyNav();
-    setupKeyboardNavigation();
-    setupScrollAnimations();
-
-    console.log(`Loaded ${allSkills.length} skills successfully`);
-
-  } catch (error) {
-    handleError(error, 'app initialization');
   }
 }
 
-// Global function for template usage
-window.clearAllFilters = clearAllFilters;
-window.installSkill = installSkill;
-window.copyToClipboard = copyToClipboard;
+function setupDelegation() {
+  document.addEventListener('click', async (event) => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
 
-// Start the application when DOM is loaded
-document.addEventListener('DOMContentLoaded', initializeApp);
+    const skillButton = target.closest('[data-skill]');
+    if (skillButton) {
+      const skillName = skillButton.getAttribute('data-skill');
+      const skill = state.skills.find((item) => item.name === skillName);
+      if (skill) openSkillDialog(skill);
+      return;
+    }
 
-// Handle visibility change to refresh data when tab becomes visible
-document.addEventListener('visibilitychange', () => {
-  if (!document.hidden && allSkills.length === 0) {
-    initializeApp();
-  }
-});
+    const commandTarget = target.closest('[data-command]');
+    if (commandTarget) {
+      const command = commandTarget.getAttribute('data-command');
+      if (command) {
+        await copyText(command.replace(/&lt;/g, '<').replace(/&gt;/g, '>'));
+      }
+      return;
+    }
 
-// Service worker registration for potential future caching
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    // Uncomment if you add a service worker
-    // navigator.serviceWorker.register('/sw.js')
-    //   .then(registration => console.log('SW registered'))
-    //   .catch(error => console.log('SW registration failed'));
+    const chip = target.closest('[data-category]');
+    if (chip) {
+      state.category = chip.getAttribute('data-category') || 'All';
+      applyFilters();
+      return;
+    }
+
+    if (target.closest('#skillDialog') && target.id === 'skillDialog') {
+      const dialog = document.getElementById('skillDialog');
+      if (dialog && dialog.open) dialog.close();
+    }
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+      event.preventDefault();
+      const input = document.getElementById('searchInput');
+      if (input) input.focus();
+    }
+
+    if (event.key === 'Escape') {
+      const dialog = document.getElementById('skillDialog');
+      if (dialog && dialog.open) {
+        dialog.close();
+        return;
+      }
+      const input = document.getElementById('searchInput');
+      if (input && (state.search || state.category !== 'All')) {
+        state.search = '';
+        state.category = 'All';
+        input.value = '';
+        applyFilters();
+      }
+    }
   });
 }
+
+function setupDialogClose() {
+  const dialog = document.getElementById('skillDialog');
+  if (!dialog) return;
+
+  dialog.addEventListener('click', (event) => {
+    if (event.target === dialog && dialog.open) {
+      dialog.close();
+    }
+  });
+}
+
+async function initialize() {
+  await loadCatalog();
+  updateStats();
+  renderCategoryFilters();
+  updateResultsText();
+  renderTable();
+  setupSearch();
+  setupDelegation();
+  setupDialogClose();
+}
+
+document.addEventListener('DOMContentLoaded', initialize);
