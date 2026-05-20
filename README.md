@@ -1,185 +1,107 @@
-<p align="center">
-  <img src="docs/logo.svg" alt="Hermes Community Skills" width="480">
-</p>
+# Hermes Community Skills Registry
 
-<p align="center">
-  <strong>The official community skills directory for Hermes Agent.</strong><br>
-  Discover, share, and install skills that extend your agent beyond the built-in catalog.
-</p>
+![Hermes Community Skills animated banner](docs/assets/registry-banner.gif)
 
-<p align="center">
-  <a href="https://Yasuui.github.io/hermes-community-skills"><strong>Browse Skills →</strong></a>
-  &nbsp;·&nbsp;
-  <a href="#installing-skills"><strong>Install →</strong></a>
-  &nbsp;·&nbsp;
-  <a href="CONTRIBUTING.md"><strong>Contribute →</strong></a>
-</p>
+A static, provenance-aware registry for community Hermes skills.
 
-<p align="center">
-  <img src="https://img.shields.io/badge/skills-50+-00e87a?style=flat-square&labelColor=041c1c" alt="Skills">
-  <img src="https://img.shields.io/badge/verified-by%20community-ffe6cb?style=flat-square&labelColor=041c1c" alt="Verified">
-  <img src="https://img.shields.io/badge/license-MIT-00e87a?style=flat-square&labelColor=041c1c" alt="License">
-  <a href="https://discord.gg/nousresearch"><img src="https://img.shields.io/badge/discord-Nous%20Research-5865F2?style=flat-square&labelColor=041c1c" alt="Discord"></a>
-</p>
+The site is generated from the skill files in this repository. Public catalog data comes from `skills/community/*/SKILL.md` plus the explicit review and provenance overrides in `skills/community-overrides.json`. If creator attribution or runtime validation is not supported by repository evidence, the catalog leaves it blank or marks it for manual review.
 
+Browse: https://hermes-community-skills.vercel.app
+
+Repository: https://github.com/Yasuui/hermes-community-skills
+
+## Product Preview
+
+Desktop registry view:
+
+![Hermes Community Skills desktop screenshot](docs/assets/community-desktop.png)
+
+Mobile registry view:
+
+![Hermes Community Skills mobile screenshot](docs/assets/community-mobile.png)
+
+Static preview artwork is also available at [`docs/assets/registry-banner.png`](docs/assets/registry-banner.png) and [`docs/assets/registry-preview.svg`](docs/assets/registry-preview.svg).
+
+## Current Status
+
+- Community catalog: generated from in-repo `SKILL.md` files.
+- Provenance: verified only when supported by frontmatter or an override with evidence.
+- Runtime status: shown per skill as `schema-only`, `runtime`, `not-tested`, or `not-applicable`.
+- Hermes-managed catalog: under reconstruction. The previous generated data mixed unresolved lookup errors with real names, so the managed page is intentionally empty until a trustworthy source is added.
+
+## Catalog Pipeline
+
+Run the generator whenever a community skill or override changes:
+
+```bash
+python3 scripts/build_catalog.py
+```
+
+Validate generated files are up to date:
+
+```bash
+python3 scripts/build_catalog.py --check
+```
+
+Generated outputs:
+
+- `skills/skills.json`: canonical community registry payload.
+- `docs/data/community.json`: static site mirror.
+
+Manual inputs:
+
+- `skills/community/<skill-name>/SKILL.md`: skill instructions and declared metadata.
+- `skills/community-overrides.json`: featured list, verified creator evidence, source URLs, maturity, test status, and manual review notes.
+
+## Metadata Discipline
+
+Community skills should declare as much of this frontmatter as they can support:
+
+```yaml
 ---
-
-## What Is This?
-
-Hermes Agent ships with 25 built-in skill categories covering development, research, creative work, and system operations. This repository is where the community extends that foundation.
-
-Every skill here:
-- Follows the official [SKILL.md specification](docs/SKILL_TEMPLATE.md)
-- Has been reviewed by community maintainers
-- Includes clear installation instructions and prerequisites
-- Is verified safe — no secrets, no malicious code, no system compromise
-
-## Installing Skills
-
-### Quick Install (any community skill)
-
-```bash
-# Install the skill manager
-pip install hermes-skill-manager
-
-# Browse available community skills
-hsm list --community
-
-# Install a skill
-hsm install playwright-screen-recorder
-
-# Or install directly from GitHub
-hsm install https://github.com/Yasuui/hermes-community-skills --skill playwright-screen-recorder
+name: my-skill
+description: "What the skill helps Hermes do"
+version: 1.0.0
+author: github-handle
+category: software-development
+tags: [testing, automation]
+license: MIT
+platforms: [macos, linux]
+requires:
+  - "Hermes Agent"
+tested: schema-only
+tested_note: "Frontmatter and docs validated; runtime not executed."
+---
 ```
 
-### Manual Install
+Do not invent attribution. If a skill came from an external project, put the verified creator/source evidence in `skills/community-overrides.json`. If the creator is unknown, leave it for manual review.
+
+## Installing a Community Skill
+
+Use the install command shown on the site, or install directly from the raw `SKILL.md` path:
 
 ```bash
-cd ~/.hermes/profiles/<profile>/skills/
-git clone https://github.com/Yasuui/hermes-community-skills.git
-cp -r hermes-community-skills/skills/community/<skill-name> .
+hermes skills install https://raw.githubusercontent.com/Yasuui/hermes-community-skills/main/skills/community/<skill-name>/SKILL.md
 ```
 
-## Skill Categories
+Manual install remains possible:
 
-| Category | Built-In | Community | Description |
-|----------|----------|-----------|-------------|
-| **Development** | 6 | +3 | Coding, debugging, PR workflow, code review |
-| **Creative** | 5 | +2 | ASCII art, diagrams, videos, image generation |
-| **DevOps** | 4 | +4 | Gateway health, session management, recording, deployment |
-| **Research** | 3 | +1 | arXiv, web search, fact extraction |
-| **Productivity** | 4 | +2 | Notes, email, calendar, wiki management |
-| **ML/AI** | 3 | +1 | Fine-tuning, inference, model management |
-
-See the [full catalog →](https://Yasuui.github.io/hermes-community-skills)
-
-## Built-In Skills (Reference)
-
-Hermes Agent v0.13.0 ships with these skill categories. They're cataloged here for discoverability — no install needed, they work out of the box:
-
-<details>
-<summary>Click to expand built-in skills list</summary>
-
-| Category | Skills |
-|----------|--------|
-| **apple** | apple-notes, apple-reminders, findmy, imessage, macos-computer-use |
-| **autonomous-ai-agents** | claude-code, codex, hermes-agent, opencode |
-| **creative** | architecture-diagram, ascii-art, ascii-video, baoyu-comic, baoyu-infographic, claude-design, comfyui, design-md, excalidraw, humanizer, ideation, manim-video, p5js, pixel-art, popular-web-designs, pretext, sketch, songwriting-and-ai-music, touchdesigner-mcp |
-| **data-science** | jupyter-live-kernel |
-| **devops** | gateway-connectivity, hermes-admin-inspection, hq-resilience, kanban-orchestrator, kanban-worker, memory-providers, memory-wiki-health, orchestrator-efficiency-rules, webhook-subscriptions |
-| **dogfood** | dogfood |
-| **email** | himalaya |
-| **gaming** | minecraft-modpack-server, pokemon-player |
-| **github** | codebase-inspection, github-auth, github-code-review, github-issues, github-pr-workflow, github-repo-management |
-| **mcp** | native-mcp |
-| **media** | gif-search, heartmula, songsee, spotify, youtube-content |
-| **mlops** | huggingface-hub, evaluating-llms-harness, weights-and-biases, llama-cpp, obliteratus, outlines, serving-llms-vllm, audiocraft-audio-generation, segment-anything-model, dspy, axolotl, fine-tuning-with-trl, unsloth |
-| **note-taking** | obsidian, wiki-llm, wiki-llm-vault-management |
-| **productivity** | airtable, google-workspace, linear, maps, nano-pdf, notion, ocr-and-documents, powerpoint, teams-meeting-pipeline |
-| **red-teaming** | godmode |
-| **research** | arxiv, blogwatcher, polymarket, wiki-llm |
-| **smart-home** | openhue |
-| **social-media** | xurl |
-| **software-development** | debugging-hermes-tui-commands, hermes-agent-skill-authoring, node-inspect-debugger, plan, python-debugpy, requesting-code-review, reviewer-toolkit, spike, subagent-driven-development, systematic-debugging, test-driven-development, writing-plans |
-| **yuanbao** | yuanbao |
-
-</details>
-
-## Community Skills (New!)
-
-Skills built by Hermes Agent users, verified and published here:
-
-### playright-screen-recorder
-> Record browser UX flows and cinematic product demos — no vision model needed.
-
-**Prerequisites:** Node.js 18+, Playwright, ffmpeg  
-**Install:** `hsm install playwright-screen-recorder`  
-**Author:** @Yasuui  
-**Verified:** ✓ — May 2026
-
-### hermes-admin-inspection
-> Inspect, audit, and troubleshoot Hermes Agent profiles, memory storage, and installation layout.
-
-**Prerequisites:** Hermes Agent v0.13.0+  
-**Install:** `hsm install hermes-admin-inspection`  
-**Author:** @Yasuui  
-**Verified:** ✓ — May 2026
-
-### daily-debrief-alpha
-> Morning briefing: session rehash, tech news digest, and Polymarket alpha scanning.
-
-**Prerequisites:** Hermes Agent v0.13.0+, web_search tool  
-**Install:** `hsm install daily-debrief-alpha`  
-**Author:** @Yasuui  
-**Verified:** ✓ — May 2026
+```bash
+mkdir -p ~/.hermes/profiles/<profile>/skills/community
+cp -R skills/community/<skill-name> ~/.hermes/profiles/<profile>/skills/community/
+```
 
 ## Contributing
 
-We welcome new skills! See [CONTRIBUTING.md](CONTRIBUTING.md) for the full process.
+See [CONTRIBUTING.md](CONTRIBUTING.md). In short:
 
-**Quick overview:**
-1. Fork this repo
-2. Copy `docs/SKILL_TEMPLATE.md` into `skills/community/<your-skill>/SKILL.md`
-3. Fill out all required frontmatter
-4. Open a PR — maintainers review for safety + quality
-5. Once merged, your skill appears on the website
+1. Add or update `skills/community/<skill-name>/SKILL.md`.
+2. Add override evidence only when it is externally verifiable or directly supported by the skill file.
+3. Run `python3 scripts/build_catalog.py`.
+4. Open a PR with the regenerated JSON.
 
-**Security:** Every PR is checked for:
-- No API keys, tokens, or secrets in skill files
-- No arbitrary code execution without user awareness
-- Clear prerequisite declarations
-- Proper attribution and licensing
-
-## Security
-
-If you discover a skill that contains malicious code, secrets, or security vulnerabilities:
-1. **Do not** open a public issue
-2. Email [security@example.com] or DM a maintainer on Discord
-3. We'll remove the skill within 24 hours and notify affected users
-
-See [SECURITY.md](SECURITY.md) for the full policy.
-
-## FAQ
-
-**Q: What's the difference between built-in and community skills?**  
-Built-in skills ship with Hermes Agent and work out of the box. Community skills are created by users and require installation.
-
-**Q: How do I know a community skill is safe?**  
-Every community skill is reviewed by maintainers before merge. We check for secrets, malicious code patterns, and verify prerequisites. Look for the ✓ Verified badge.
-
-**Q: Can I submit a skill that requires API keys?**  
-Yes, but you must declare it clearly in the frontmatter and include setup instructions. Never hardcode keys in skill files.
-
-**Q: How do skills get updated?**  
-Open a PR with your changes. Maintainers review and merge. Version bumps follow semver.
+Security reports should follow [SECURITY.md](SECURITY.md). Public issues are fine for normal bugs; do not disclose suspected malicious skills or leaked credentials publicly.
 
 ## License
 
-MIT — see [LICENSE](LICENSE). All contributed skills remain the property of their authors but are licensed MIT by default for community use.
-
----
-
-<p align="center">
-  Built by the <a href="https://discord.gg/nousresearch">Hermes Agent community</a> · 
-  <a href="https://nousresearch.com">Nous Research</a>
-</p>
+MIT, unless a specific skill declares a different license in its own metadata.
