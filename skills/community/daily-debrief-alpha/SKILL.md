@@ -2,7 +2,12 @@
 name: daily-debrief-alpha
 description: Morning briefing pattern combining session rehash, tech news, and Polymarket alpha scanning
 version: 1.0.0
+category: productivity
+license: MIT
 platforms: [linux, macos]
+tags: [briefing, polymarket, memory, morning-routine, alpha]
+tested: schema-only
+tested_note: Frontmatter and docs validated; runtime cron workflow not executed by this repo.
 metadata:
   hermes:
     tags: [briefing, polymarket, memory, morning-routine, alpha]

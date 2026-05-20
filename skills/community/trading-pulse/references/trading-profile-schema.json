@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Trading Sub-Profile Configuration",
+  "description": "Trading profile at ~/.hermes/profiles/chief/trading.json",
+  "type": "object",
+  "required": ["name", "trading"],
+  "properties": {
+    "name": { "type": "string", "description": "Profile name — 'trader' for dedicated Avantis agent" },
+    "description": { "type": "string" },
+    "model": { "type": "string", "default": "openai/gpt-4o-mini" },
+    "provider": { "type": "string", "default": "openrouter" },
+    "trading": {
+      "type": "object",
+      "required": ["enabled", "wallet", "network", "mode", "keychain_service", "keychain_account", "strategy_engine", "skills"],
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "wallet": { "type": "string", "pattern": "^0x[0-9a-fA-F]{40}$" },
+        "network": { "type": "string", "enum": ["base", "base-sepolia", "ethereum", "arbitrum", "optimism"] },
+        "mode": { "type": "string", "enum": ["sandbox", "live"], "description": "ALWAYS start with sandbox" },
+        "keychain_service": { "type": "string", "default": "com.hermes.trading.wallet" },
+        "keychain_account": { "type": "string", "default": "base-wallet-private-key" },
+        "strategy_engine": {
+          "type": "object",
+          "properties": {
+            "log_path": { "type": "string" },
+            "min_trades_for_evolution": { "type": "integer", "default": 10 },
+            "risk_per_trade_pct": { "type": "number", "default": 2 },
+            "max_leverage": { "type": "integer", "default": 10 }
+          }
+        },
+        "skills": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "features": {
+      "type": "object",
+      "properties": {
+        "memory": { "type": "boolean" },
+        "kanban": { "type": "boolean" },
+        "delegation": { "type": "boolean" }
+      }
+    }
+  }
+}

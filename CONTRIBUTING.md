@@ -1,6 +1,6 @@
 # Contributing to Hermes Community Skills
 
-Thanks for sharing your skills with the Hermes Agent community. This guide covers everything you need to submit, update, or review a skill.
+Thanks for sharing your skills with the Hermes Agent community. This registry is generated from skill files plus explicit provenance overrides, so contributor metadata needs to be accurate and supportable.
 
 ## Quick Start
 
@@ -13,11 +13,15 @@ cd hermes-community-skills
 mkdir -p skills/community/my-awesome-skill
 cp docs/SKILL_TEMPLATE.md skills/community/my-awesome-skill/SKILL.md
 
-# 3. Edit SKILL.md — follow the template, fill all fields
-# 4. Test: copy to your local Hermes skills folder and invoke it
-cp -r skills/community/my-awesome-skill ~/.hermes/profiles/chief/skills/devops/
+# 3. Edit SKILL.md — fill only metadata you can support
+# 4. Test: copy to your local Hermes community skills folder and invoke it
+mkdir -p ~/.hermes/profiles/chief/skills/community/
+cp -r skills/community/my-awesome-skill ~/.hermes/profiles/chief/skills/community/
 
-# 5. Commit and PR
+# 5. Rebuild the generated catalog
+python3 scripts/build_catalog.py
+
+# 6. Commit and PR
 git checkout -b skill/my-awesome-skill
 git add skills/community/my-awesome-skill/
 git commit -m "Add my-awesome-skill"
@@ -44,8 +48,12 @@ requires:                     # prerequisites
 category: devops              # see categories below
 tags: ["git", "automation", "ci"]
 license: MIT
+tested: schema-only           # schema-only, runtime, not-tested, or not-applicable
+tested_note: "What was actually validated"
 ---
 ```
+
+If creator provenance needs more than the `author` field, add evidence in `skills/community-overrides.json`. Do not guess a GitHub handle, do not attribute a skill to a maintainer unless the skill file or external source supports it, and do not mark a runtime test unless it actually happened.
 
 ### Body Requirements
 
@@ -80,16 +88,16 @@ Every PR goes through automated checks and human review:
 
 ### Automated Checks (CI)
 - [ ] Frontmatter is valid YAML
-- [ ] All required fields present (`name`, `description`, `version`, `category`)
+- [ ] Generated catalog is current (`python3 scripts/build_catalog.py --check`)
+- [ ] Required public fields present (`name`, `description`, `category`)
 - [ ] No hardcoded secrets detected (`sk-`, `API_KEY`, `token`, passwords)
-- [ ] SKILL.md passes the Hermes validator (`hermes-skill-validate`)
 - [ ] File paths follow convention (`skills/community/<name>/SKILL.md`)
 
 ### Maintainer Review
-- [ ] Skill works as described (we test it locally)
+- [ ] Skill works as described, if runtime validation is claimed
 - [ ] Instructions are clear and complete
 - [ ] Prerequisites are accurate
-- [ ] Attribution is correct
+- [ ] Attribution is supported by evidence
 - [ ] No malicious patterns (arbitrary shell exec without warning, data exfiltration)
 
 **Timeline:** We aim to review PRs within 48 hours. If urgent, ping us on Discord.
@@ -113,7 +121,7 @@ Be respectful. We're building tools for the community, together. No gatekeeping,
 
 ## Recognition
 
-Contributors are listed on the website and in `CONTRIBUTORS.md`. Significant contributors may be invited as maintainers.
+Creator links appear on the website only when supported by skill metadata or override evidence. Unknown provenance is shown as manual review instead of being guessed.
 
 ---
 

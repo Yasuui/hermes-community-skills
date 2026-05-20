@@ -4,13 +4,14 @@
 
 If you discover a security vulnerability in a community skill:
 
-1. **Do NOT open a public issue.**
-2. Email `security@hermes-community-skills.dev` with:
+1. **Do NOT open a public issue with exploit details.**
+2. Contact the maintainers privately through GitHub with:
    - Skill name and version
    - Description of the vulnerability
    - Steps to reproduce
    - Impact assessment
-3. We will acknowledge within 24 hours and resolve within 72 hours.
+3. If GitHub private vulnerability reporting is enabled for the repository, prefer that channel.
+4. Maintainers will triage and remove or mark affected catalog entries as needed.
 
 ## What We Check
 
@@ -41,7 +42,7 @@ Skills found to contain:
 
 1. **Read the SKILL.md** before installing — every skill documents what it does
 2. **Check the prerequisites** — understand what the skill needs access to
-3. **Look for the ✓ Verified badge** — community-reviewed skills
+3. **Read the provenance fields** — schema-only validation is not a runtime safety guarantee
 4. **Run skills in a test profile first** — `hermes profile create test` to isolate
 5. **Report anything suspicious** — see reporting instructions above
 
@@ -55,12 +56,12 @@ Skills found to contain:
 
 ## Maintainer Responsibilities
 
-- Review 100% of community skill PRs before merge
-- Test skills locally before approving
+- Review community skill PRs before merge
+- Test skills locally before approving when runtime status is claimed
 - Respond to security reports within 24 hours
 - Remove compromised skills immediately, notify community
 - Rotate maintainer credentials quarterly
 
 ---
 
-Last updated: May 2026 · Maintained by @Yasuui and community volunteers
+Last updated: May 2026

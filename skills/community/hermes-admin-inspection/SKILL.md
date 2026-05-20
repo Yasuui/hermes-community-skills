@@ -3,8 +3,12 @@ name: hermes-admin-inspection
 description: "Inspect, verify, and troubleshoot Hermes Agent installation state — profiles, memory files, database integrity, configuration, and session logs."
 version: 1.0.0
 author: Chief
+category: devops
 license: MIT
 platforms: [linux, macos, windows]
+tags: [devops, administration, inspection, troubleshooting, profile-management]
+tested: schema-only
+tested_note: Frontmatter and docs validated; author is a persona label and needs manual attribution review.
 metadata:
   hermes:
     tags: [devops, administration, inspection, troubleshooting, profile-management]
@@ -199,6 +203,29 @@ When setting up API keys for GitHub, Anthropic, and OpenRouter, follow this proc
 
 ## Pitfalls
 
+- **Config schema drift can break provider routing hard**: Three specific shape errors cause runtime failures even when API keys are valid:
+  1) `custom_providers` written as a mapping (dict) instead of the expected list shape can fail validation and block provider selection.
+  2) `model.fallback_model` accidentally stored as a string instead of an object (with `provider` + `model`) causes crashes like `AttributeError: 'str' object has no attribute 'get'` in chat startup.
+  3) `fallback_providers` stored as a list of strings (e.g., `['openrouter', 'mistral']`) instead of a list of objects causes startup/provider-override crashes in current Hermes builds that expect each fallback entry to be a dict with `provider` and `model`.
+
+  **Canonical shape:**
+  ```yaml
+  fallback_providers:
+    - provider: ollama-cloud
+      model: glm-5.1
+    - provider: openrouter
+      model: deepseek/deepseek-v4-flash:free
+    - provider: mistral
+      model: mistral-small-latest
+  ```
+
+  **Inspection pattern:**
+  - Run `hermes doctor` first to catch structural warnings.
+  - Open `config.yaml` and verify data types, not just values.
+  - If chat crashes during startup, inspect `model.fallback_model` and `fallback_providers` before rotating keys.
+  - Confirm provider keys separately with direct API probes (`/models`) so you can distinguish credential failures from config-shape failures.
+
+
 - **Symlinked/evaluated path confusion**: The `~/.hermes` path often resolves into a nested `profiles/<profile>/home/.hermes` tree (the active profile's home directory is bound there). Always use `realpath` to see actual storage locations.
 - **Per-profile isolation**: Memories, sessions, skills, and state databases are strictly per-profile. Comparing `chief` to `builder` shows independent databases and no shared state.
 - **Lock files**: `.lock` files in `memories/` are normal (concurrency control). Do not delete manually while Hermes is running.
@@ -217,13 +244,12 @@ When setting up API keys for GitHub, Anthropic, and OpenRouter, follow this proc
   - `~/.hermes/.env`
   - `~/.hermes/profiles/$(cat ~/.hermes/active_profile 2>/dev/null || echo "chief")/home/.hermes/.env`
 
+- **Google AI Pro OAuth ≠ AI Pro subscription quota**: `hermes auth add google-gemini-cli` authenticates against Cloud Code Assist endpoint (`cloudcode-pa://google`) which has its own low per-minute quota (~60-100 req/day). The AI Pro subscription's 1,500 RPD only applies to the `generativelanguage.googleapis.com` endpoint with an API key. These are separate quota buckets. To use AI Pro rates, set up a custom provider pointing to the generativelanguage endpoint with your `GOOGLE_API_KEY`. See `references/google-ai-pro-oauth-quota.md` for full diagnosis and fix options.
 - **API key location assumptions**: Don't assume API keys are in environment variables. They may be stored in:
   - Claude credentials: `~/.claude/.credentials.json` (look for `claudeAiOauth.accessToken`)
   - GitHub CLI: `gh auth token`
   - Application-specific config files
   Always verify the actual location before assuming.
-
-## 8-Step Global Health Check Pattern
 
 ## 8-Step Global Health Check Pattern
 
@@ -239,7 +265,7 @@ A systematic inspection routine covering all critical Hermes subsystems. Execute
 
 4. **USER.md Audit** — Same process as MEMORY.md. Remove stale preferences, target <1300 chars. Show final version before saving.
 
-5. **Claude Code Delegation Setup** — Verify tmux: `which tmux`. Check claude-code skill: `ls ~/.hermes/skills/autonomous-ai-agents/claude-code/`. If missing, install manually: `mkdir -p ... && curl -o .../SKILL.md <upstream-url>`.
+5. **Coding Delegation Setup** — Verify OpenCode: `which opencode && opencode --version`. Verify Codex: `which codex && codex --version`. These are the preferred coding delegates (OpenCode for everyday, Codex for premium/escalation). Do NOT check for or configure Claude Code.
 
 6. **max_turns Guard** — In config.yaml, under Claude Code delegation defaults, ensure `max_turns: 15`. If no such setting, note for skill-level configuration.
 
@@ -306,8 +332,12 @@ head -5 ~/.hermes/skills/<category>/<skill-name>/SKILL.md
 
 - `references/profile-layout.md` — detailed directory tree and file purpose reference
 - `references/sample-memory-files.md` — example `MEMORY.md`, `USER.md`, `SOUL.md` structures per-profile
-- `references/hermes-doctor-checks.md` — what each `hermes doctor` section validates
+- `references/google-ai-pro-oauth-quota.md` — Google AI Pro OAuth vs Code Assist quota pitfall and fix options
+- `references/provider-model-alignment.md` — multi-profile model provider alignment (May 2026 reference)
+- `references/provider-config-shape-vs-key-validity.md` — distinguish config schema drift from bad API keys during provider onboarding
+- `references/fallback-providers-dict-shape.md` — fallback chain must be list-of-dicts (`provider` + `model`), not list-of-strings
 - `references/crew-alignment-audit.md` — POD v1.0 crew profile alignment audit pattern
 - `references/8-step-health-check-pattern.md` — global health check workflow
 - `references/provider-model-alignment.md` — multi-profile model provider alignment (May 2026 reference)
+- `references/ttyd-web-terminal.md` — ttyd web terminal setup, pitfalls, and plist template
 - `templates/verification-report.md` — template for system verification reports

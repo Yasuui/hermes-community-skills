@@ -1,189 +1,548 @@
 {
   "name": "hermes-community-skills",
-  "version": "1.1.0",
-  "description": "Community-curated skills directory for Hermes Agent \u2014 discover, share, and install skills beyond the built-in catalog.",
+  "version": "2.0.0",
+  "description": "Generated community skill registry for Hermes Agent with explicit provenance and review status.",
   "repository": "https://github.com/Yasuui/hermes-community-skills",
-  "website": "https://Yasuui.github.io/hermes-community-skills",
+  "website": "https://hermes-community-skills.vercel.app",
+  "source_hash": "ec744225859bf09841541be5e315a751fdf6097fa331b08c0b4745d7ae82ad5c",
+  "generated_from": [
+    "skills/community/*/SKILL.md",
+    "skills/community-overrides.json"
+  ],
+  "schema_version": "2026-05-20",
+  "catalog_status": {
+    "community": "generated",
+    "managed": "under-reconstruction",
+    "managed_note": "No trustworthy in-repo Hermes-managed source is available yet; public managed catalog is intentionally empty."
+  },
   "skills": {
     "featured": [
-      "playwright-screen-recorder",
-      "hermes-admin-inspection",
-      "daily-debrief-alpha",
-      "daily-note-generator",
       "browse-sh",
       "community-skills-marketplace",
-      "model-switch-cobuddy",
-      "trading-pulse",
-      "sandbox-pressure-test",
-      "evolve-bug-fix-may18",
+      "daily-note-generator",
       "nextjs-safe-parallel-work",
+      "playwright-screen-recorder",
       "swiftui-macos-production"
     ],
     "count": 12,
-    "managed_count": 105,
+    "manual_review_count": 9,
+    "managed_count": 0,
     "built-in": [],
     "community": [
       {
-        "name": "playwright-screen-recorder",
-        "author": "Yasuui",
-        "category": "media",
-        "description": "Record browser UX flows and cinematic product demos \u2014 no vision model needed.",
-        "tags": [
-          "playwright",
-          "recording",
-          "browser",
-          "qa",
-          "demo"
-        ],
-        "tested": "schema-only",
-        "tested_note": "Frontmatter and docs validated; no runtime execution."
-      },
-      {
-        "name": "hermes-admin-inspection",
-        "author": "Yasuui",
-        "category": "devops",
-        "description": "Inspect, audit, and troubleshoot Hermes Agent profiles, memory storage, and installation layout.",
-        "tags": [
-          "devops",
-          "administration",
-          "inspection",
-          "troubleshooting"
-        ],
-        "tested": "schema-only",
-        "tested_note": "Frontmatter and docs validated; no runtime execution."
-      },
-      {
-        "name": "daily-debrief-alpha",
-        "author": "Yasuui",
-        "category": "productivity",
-        "description": "Morning briefing: session rehash, tech news digest, and alpha opportunity scanning.",
-        "tags": [
-          "briefing",
-          "memory",
-          "morning-routine",
-          "alpha"
-        ],
-        "tested": "schema-only",
-        "tested_note": "Frontmatter and docs validated; no runtime execution."
-      },
-      {
-        "name": "daily-note-generator",
-        "author": "Yasuui",
-        "category": "note-taking",
-        "description": "Generates daily notes for wiki-llm with summary, tasks, focus, token usage, and model tracking.",
-        "tags": [
-          "daily",
-          "wiki-llm",
-          "tracking",
-          "automation"
-        ],
-        "tested": "schema-only",
-        "tested_note": "Frontmatter and docs validated; no runtime execution."
-      },
-      {
         "name": "browse-sh",
-        "author": "Yasuui",
+        "title": "Browse.sh — AI Agent Skill Catalog (Browserbase)",
+        "version": "1.0.0",
         "category": "web",
-        "description": "Browse and install from the open-source browse.sh skill catalog with 171+ community skills \u2014 one-stop discovery.",
+        "description": "Use the browse.sh open-source skill catalog (171+ skills) to interact with websites via their documented APIs or browser automation. Provides precise, token-efficient workflows for weather, flights, jobs, shopping, research, GitHub, and more. Requires `browse` CLI (npm) and Browserbase API key for browser-requiring skills.",
         "tags": [
+          "api",
           "browse",
-          "catalog",
-          "discovery"
+          "browserbase",
+          "scraping",
+          "skills",
+          "web-automation"
         ],
-        "tested": "schema-only",
-        "tested_note": "Frontmatter and docs validated; no runtime execution."
+        "license": "MIT",
+        "platforms": [],
+        "requires": [],
+        "type": "skill",
+        "status": "",
+        "maturity": "external-project",
+        "test_status": "schema-only",
+        "test_note": "Frontmatter and docs validated locally; external browse.sh runtime not executed by this repo.",
+        "featured_tier": "featured",
+        "creator": {
+          "handle": "browserbase",
+          "url": "https://github.com/browserbase",
+          "verified": true,
+          "evidence": "Browse.sh is presented as a Browserbase catalog, and the public Browserbase skills repository is https://github.com/browserbase/skills."
+        },
+        "author": "",
+        "maintainer": "",
+        "upgraded_by": "",
+        "source_url": "https://github.com/browserbase/skills",
+        "repository_path": "skills/community/browse-sh/SKILL.md",
+        "install_url": "https://raw.githubusercontent.com/Yasuui/hermes-community-skills/main/skills/community/browse-sh/SKILL.md",
+        "manual_review": false,
+        "review_notes": [],
+        "related_skills": []
       },
       {
         "name": "community-skills-marketplace",
-        "author": "Yasuui",
+        "title": "community-skills-marketplace",
+        "version": "1.0.0",
         "category": "productivity",
-        "description": "Design, curate, and ship a Hermes community skill marketplace with featured, proven, and security-reviewed tiers.",
+        "description": "Design, curate, secure, and ship a Hermes community skills marketplace with a polished skills.sh-style UX.",
         "tags": [
-          "marketplace",
           "curation",
-          "publishing"
+          "hermes",
+          "marketplace",
+          "security",
+          "skills"
         ],
-        "tested": "schema-only",
-        "tested_note": "Frontmatter and docs validated; no runtime execution."
+        "license": "MIT",
+        "platforms": [
+          "macos",
+          "linux",
+          "windows"
+        ],
+        "requires": [
+          "Hermes Agent v0.13.0+"
+        ],
+        "type": "skill",
+        "status": "",
+        "maturity": "active",
+        "test_status": "schema-only",
+        "test_note": "",
+        "featured_tier": "featured",
+        "creator": {
+          "handle": "Yasuui",
+          "url": "https://github.com/Yasuui",
+          "verified": true,
+          "evidence": "author field in SKILL.md."
+        },
+        "author": "Yasuui",
+        "maintainer": "",
+        "upgraded_by": "",
+        "source_url": "",
+        "repository_path": "skills/community/community-skills-marketplace/SKILL.md",
+        "install_url": "https://raw.githubusercontent.com/Yasuui/hermes-community-skills/main/skills/community/community-skills-marketplace/SKILL.md",
+        "manual_review": false,
+        "review_notes": [],
+        "related_skills": []
       },
       {
-        "name": "model-switch-cobuddy",
-        "author": "Yasuui",
-        "category": "ai",
-        "description": "Smart model routing and fallback management across OpenRouter, Grok, Gemini, and local providers.",
+        "name": "daily-note-generator",
+        "title": "daily-note-generator",
+        "version": "1.1.0",
+        "category": "note-taking",
+        "description": "Generates daily notes for wiki-llm with summary, tasks, focus, token usage, and model tracking",
         "tags": [
-          "models",
-          "routing",
-          "providers"
+          "automation",
+          "daily",
+          "tracking",
+          "wiki-llm"
         ],
-        "tested": "schema-only",
-        "tested_note": "Frontmatter and docs validated; no runtime execution."
-      },
-      {
-        "name": "trading-pulse",
+        "license": "MIT",
+        "platforms": [
+          "linux",
+          "macos",
+          "windows"
+        ],
+        "requires": [
+          "Hermes Agent v0.13.0+"
+        ],
+        "type": "skill",
+        "status": "",
+        "maturity": "active",
+        "test_status": "schema-only",
+        "test_note": "Frontmatter and docs validated; no runtime execution.",
+        "featured_tier": "featured",
+        "creator": {
+          "handle": "Yasuui",
+          "url": "https://github.com/Yasuui",
+          "verified": true,
+          "evidence": "author field in SKILL.md."
+        },
         "author": "Yasuui",
-        "category": "finance",
-        "description": "Self-improving trading agent for Avantis perps on Base \u2014 backtest, execute, and report.",
-        "tags": [
-          "trading",
-          "defi",
-          "base"
-        ],
-        "tested": "schema-only",
-        "tested_note": "Schema validated; paper-trading only."
-      },
-      {
-        "name": "sandbox-pressure-test",
-        "author": "Yasuui",
-        "category": "devops",
-        "description": "Pre-live stress test methodology for deployed agents \u2014 100-trade worst-case scenario simulation.",
-        "tags": [
-          "testing",
-          "stress-test",
-          "qa"
-        ],
-        "tested": "schema-only",
-        "tested_note": "Methodology validated; run reports reviewed."
-      },
-      {
-        "name": "evolve-bug-fix-may18",
-        "author": "Yasuui",
-        "category": "development",
-        "description": "Root cause analysis and fix for KeyError on strategy_name in Evolve trading agent \u2014 complete debugging case study.",
-        "tags": [
-          "debugging",
-          "bug-fix",
-          "case-study"
-        ],
-        "tested": "runtime",
-        "tested_note": "Fix verified in production deployment."
+        "maintainer": "",
+        "upgraded_by": "",
+        "source_url": "",
+        "repository_path": "skills/community/daily-note-generator/SKILL.md",
+        "install_url": "https://raw.githubusercontent.com/Yasuui/hermes-community-skills/main/skills/community/daily-note-generator/SKILL.md",
+        "manual_review": false,
+        "review_notes": [],
+        "related_skills": []
       },
       {
         "name": "nextjs-safe-parallel-work",
-        "author": "Yasuui",
-        "category": "web",
-        "description": "Safe concurrent editing patterns when multiple terminals, agents, and services touch the same Next.js codebase.",
+        "title": "nextjs-safe-parallel-work",
+        "version": "1.0.0",
+        "category": "software-development",
+        "description": "Safe concurrent editing patterns when multiple terminals, agents, or humans are working on the same Next.js codebase. Covers route-group isolation, branch awareness, and conflict avoidance.",
         "tags": [
-          "nextjs",
           "concurrency",
+          "nextjs",
           "workflow"
         ],
-        "tested": "schema-only",
-        "tested_note": "Workflow patterns validated."
+        "license": "MIT",
+        "platforms": [],
+        "requires": [],
+        "type": "skill",
+        "status": "",
+        "maturity": "manual-review",
+        "test_status": "schema-only",
+        "test_note": "Workflow patterns validated at documentation level.",
+        "featured_tier": "featured",
+        "creator": {
+          "handle": "",
+          "url": "",
+          "verified": false,
+          "evidence": "No verified public creator in SKILL.md."
+        },
+        "author": "",
+        "maintainer": "",
+        "upgraded_by": "",
+        "source_url": "",
+        "repository_path": "skills/community/nextjs-safe-parallel-work/SKILL.md",
+        "install_url": "https://raw.githubusercontent.com/Yasuui/hermes-community-skills/main/skills/community/nextjs-safe-parallel-work/SKILL.md",
+        "manual_review": true,
+        "review_notes": [
+          "creator-provenance"
+        ],
+        "related_skills": []
+      },
+      {
+        "name": "playwright-screen-recorder",
+        "title": "playwright-screen-recorder",
+        "version": "1.0.0",
+        "category": "media",
+        "description": "Record browser UX flow and cinematic demos without vision model dependency",
+        "tags": [
+          "browser",
+          "demo",
+          "playwright",
+          "qa",
+          "recording"
+        ],
+        "license": "MIT",
+        "platforms": [],
+        "requires": [
+          "Node.js 18+",
+          "Playwright",
+          "ffmpeg"
+        ],
+        "type": "skill",
+        "status": "",
+        "maturity": "manual-review",
+        "test_status": "schema-only",
+        "test_note": "Frontmatter and docs validated; recorder not executed by this repo.",
+        "featured_tier": "featured",
+        "creator": {
+          "handle": "",
+          "url": "",
+          "verified": false,
+          "evidence": "No verified public creator in SKILL.md."
+        },
+        "author": "",
+        "maintainer": "",
+        "upgraded_by": "",
+        "source_url": "",
+        "repository_path": "skills/community/playwright-screen-recorder/SKILL.md",
+        "install_url": "https://raw.githubusercontent.com/Yasuui/hermes-community-skills/main/skills/community/playwright-screen-recorder/SKILL.md",
+        "manual_review": true,
+        "review_notes": [
+          "creator-provenance"
+        ],
+        "related_skills": []
       },
       {
         "name": "swiftui-macos-production",
-        "author": "Yasuui",
-        "category": "development",
-        "description": "Production-grade SwiftUI macOS app development with design system patterns, state management, and AppKit interop.",
+        "title": "swiftui-macos-production",
+        "version": "1.0",
+        "category": "software-development",
+        "description": "Production-grade SwiftUI macOS app development — design systems, glassmorphism UI, MVVM architecture, navigation patterns, and Swift 6 compatibility for SaaS trading apps.",
         "tags": [
-          "swiftui",
+          "design-system",
+          "glassmorphism",
           "macos",
-          "development"
+          "mvvm",
+          "navigation",
+          "production-polish",
+          "saaas",
+          "swift-6",
+          "swiftui"
         ],
-        "tested": "schema-only",
-        "tested_note": "Design patterns validated."
+        "license": "MIT",
+        "platforms": [
+          "macos"
+        ],
+        "requires": [],
+        "type": "skill",
+        "status": "",
+        "maturity": "manual-review",
+        "test_status": "schema-only",
+        "test_note": "Design and implementation patterns validated at documentation level.",
+        "featured_tier": "featured",
+        "creator": {
+          "handle": "",
+          "url": "",
+          "verified": false,
+          "evidence": "No verified public creator in SKILL.md."
+        },
+        "author": "",
+        "maintainer": "",
+        "upgraded_by": "",
+        "source_url": "",
+        "repository_path": "skills/community/swiftui-macos-production/SKILL.md",
+        "install_url": "https://raw.githubusercontent.com/Yasuui/hermes-community-skills/main/skills/community/swiftui-macos-production/SKILL.md",
+        "manual_review": true,
+        "review_notes": [
+          "creator-provenance"
+        ],
+        "related_skills": []
+      },
+      {
+        "name": "daily-debrief-alpha",
+        "title": "daily-debrief-alpha",
+        "version": "1.0.0",
+        "category": "productivity",
+        "description": "Morning briefing pattern combining session rehash, tech news, and Polymarket alpha scanning",
+        "tags": [
+          "alpha",
+          "briefing",
+          "memory",
+          "morning-routine",
+          "polymarket"
+        ],
+        "license": "MIT",
+        "platforms": [
+          "linux",
+          "macos"
+        ],
+        "requires": [],
+        "type": "skill",
+        "status": "",
+        "maturity": "manual-review",
+        "test_status": "schema-only",
+        "test_note": "Frontmatter and docs validated; runtime cron workflow not executed by this repo.",
+        "featured_tier": "standard",
+        "creator": {
+          "handle": "",
+          "url": "",
+          "verified": false,
+          "evidence": "No verified public creator in SKILL.md."
+        },
+        "author": "",
+        "maintainer": "",
+        "upgraded_by": "",
+        "source_url": "",
+        "repository_path": "skills/community/daily-debrief-alpha/SKILL.md",
+        "install_url": "https://raw.githubusercontent.com/Yasuui/hermes-community-skills/main/skills/community/daily-debrief-alpha/SKILL.md",
+        "manual_review": true,
+        "review_notes": [
+          "creator-provenance"
+        ],
+        "related_skills": []
+      },
+      {
+        "name": "evolve-bug-fix-may18",
+        "title": "Evolve Bug Fix — strategy_name Key Mismatch",
+        "version": "1.0.0",
+        "category": "development",
+        "description": "Root cause analysis and fix for KeyError on strategy_name during trade logging",
+        "tags": [
+          "bug-fix",
+          "key-mismatch",
+          "sandbox",
+          "strategy-learner"
+        ],
+        "license": "MIT",
+        "platforms": [],
+        "requires": [],
+        "type": "reference",
+        "status": "active",
+        "maturity": "reference",
+        "test_status": "runtime",
+        "test_note": "Skill documents a verified production fix, but creator provenance is not declared in frontmatter.",
+        "featured_tier": "standard",
+        "creator": {
+          "handle": "",
+          "url": "",
+          "verified": false,
+          "evidence": "No verified public creator in SKILL.md."
+        },
+        "author": "",
+        "maintainer": "",
+        "upgraded_by": "",
+        "source_url": "",
+        "repository_path": "skills/community/evolve-bug-fix-may18/SKILL.md",
+        "install_url": "https://raw.githubusercontent.com/Yasuui/hermes-community-skills/main/skills/community/evolve-bug-fix-may18/SKILL.md",
+        "manual_review": true,
+        "review_notes": [
+          "creator-provenance"
+        ],
+        "related_skills": []
+      },
+      {
+        "name": "hermes-admin-inspection",
+        "title": "hermes-admin-inspection",
+        "version": "1.0.0",
+        "category": "devops",
+        "description": "Inspect, verify, and troubleshoot Hermes Agent installation state — profiles, memory files, database integrity, configuration, and session logs.",
+        "tags": [
+          "administration",
+          "devops",
+          "inspection",
+          "profile-management",
+          "troubleshooting"
+        ],
+        "license": "MIT",
+        "platforms": [
+          "linux",
+          "macos",
+          "windows"
+        ],
+        "requires": [],
+        "type": "skill",
+        "status": "",
+        "maturity": "active",
+        "test_status": "schema-only",
+        "test_note": "Frontmatter and docs validated locally; author is a persona label and needs manual attribution review.",
+        "featured_tier": "standard",
+        "creator": {
+          "handle": "",
+          "url": "",
+          "verified": false,
+          "evidence": "No verified public creator in SKILL.md."
+        },
+        "author": "Chief",
+        "maintainer": "manual-review",
+        "upgraded_by": "",
+        "source_url": "",
+        "repository_path": "skills/community/hermes-admin-inspection/SKILL.md",
+        "install_url": "https://raw.githubusercontent.com/Yasuui/hermes-community-skills/main/skills/community/hermes-admin-inspection/SKILL.md",
+        "manual_review": true,
+        "review_notes": [
+          "creator-provenance"
+        ],
+        "related_skills": []
+      },
+      {
+        "name": "model-switch-cobuddy",
+        "title": "Switch All Profiles to baidu/cobuddy:free [DEPRECATED — 2026-05-18]",
+        "version": "1.0.0",
+        "category": "ai",
+        "description": "MODEL ROUTING IS DEPRECATED. Cobuddy routing was stripped from root config and chief config during 2026-05-18 hardening. Chief now uses deepseek/deepseek-v4-flash:free. This skill exists for historical reference only.",
+        "tags": [
+          "cobuddy",
+          "deprecated",
+          "historical",
+          "model-routing"
+        ],
+        "license": "MIT",
+        "platforms": [],
+        "requires": [],
+        "type": "reference",
+        "status": "deprecated",
+        "maturity": "deprecated",
+        "test_status": "not-applicable",
+        "test_note": "Historical reference only.",
+        "featured_tier": "standard",
+        "creator": {
+          "handle": "",
+          "url": "",
+          "verified": false,
+          "evidence": "No verified public creator in SKILL.md."
+        },
+        "author": "",
+        "maintainer": "",
+        "upgraded_by": "",
+        "source_url": "",
+        "repository_path": "skills/community/model-switch-cobuddy/SKILL.md",
+        "install_url": "https://raw.githubusercontent.com/Yasuui/hermes-community-skills/main/skills/community/model-switch-cobuddy/SKILL.md",
+        "manual_review": true,
+        "review_notes": [
+          "creator-provenance"
+        ],
+        "related_skills": []
+      },
+      {
+        "name": "sandbox-pressure-test",
+        "title": "Sandbox Pressure Testing Protocol",
+        "version": "1.0.0",
+        "category": "devops",
+        "description": "Pre-live stress test methodology — 100-trade worst-case simulation with 2.5x volatility",
+        "tags": [
+          "pre-live",
+          "pressure-test",
+          "risk-management",
+          "sandbox",
+          "stress-test"
+        ],
+        "license": "MIT",
+        "platforms": [],
+        "requires": [],
+        "type": "reference",
+        "status": "active",
+        "maturity": "reference",
+        "test_status": "schema-only",
+        "test_note": "Protocol document only; no runtime validation claimed.",
+        "featured_tier": "standard",
+        "creator": {
+          "handle": "",
+          "url": "",
+          "verified": false,
+          "evidence": "No verified public creator in SKILL.md."
+        },
+        "author": "",
+        "maintainer": "",
+        "upgraded_by": "",
+        "source_url": "",
+        "repository_path": "skills/community/sandbox-pressure-test/SKILL.md",
+        "install_url": "https://raw.githubusercontent.com/Yasuui/hermes-community-skills/main/skills/community/sandbox-pressure-test/SKILL.md",
+        "manual_review": true,
+        "review_notes": [
+          "creator-provenance"
+        ],
+        "related_skills": []
+      },
+      {
+        "name": "trading-pulse",
+        "title": "Trading Pulse — Avantis Perps + Polymarket Intelligence",
+        "version": "2.0.0",
+        "category": "finance",
+        "description": "Self-improving trading agent for Avantis perps on Base and prediction markets. Includes dedicated keychain wallet, sandbox-first validation, strategy evolution, market intelligence (sentiment, geopolitics, narratives), trader mentality scoring, daily PnL summaries, MCP server for external tooling, and wiki-llm knowledge base.",
+        "tags": [
+          "avantis",
+          "base-chain",
+          "defi",
+          "keychain",
+          "market-intelligence",
+          "mcp",
+          "polymarket",
+          "prediction-markets",
+          "risk-management",
+          "sandbox-testing",
+          "strategy-learning",
+          "trader-mentality",
+          "trading"
+        ],
+        "license": "MIT",
+        "platforms": [],
+        "requires": [],
+        "type": "workflow",
+        "status": "active",
+        "maturity": "experimental",
+        "test_status": "schema-only",
+        "test_note": "Schema validated; paper-trading references are documented but not executed by this repo.",
+        "featured_tier": "standard",
+        "creator": {
+          "handle": "",
+          "url": "",
+          "verified": false,
+          "evidence": "No verified public creator in SKILL.md."
+        },
+        "author": "",
+        "maintainer": "",
+        "upgraded_by": "",
+        "source_url": "",
+        "repository_path": "skills/community/trading-pulse/SKILL.md",
+        "install_url": "https://raw.githubusercontent.com/Yasuui/hermes-community-skills/main/skills/community/trading-pulse/SKILL.md",
+        "manual_review": true,
+        "review_notes": [
+          "creator-provenance"
+        ],
+        "related_skills": [
+          "wiki-llm",
+          "kanban-orchestrator",
+          "delegation-toolchain",
+          "polymarket",
+          "trading-pulse"
+        ]
       }
-    ]
+    ],
+    "docs_authority_url": "https://hermes-agent.nousresearch.com/docs/reference/skills-catalog"
   }
 }

@@ -1,6 +1,16 @@
 ---
 name: playwright-screen-recorder
 description: "Record browser UX flow and cinematic demos without vision model dependency"
+version: 1.0.0
+category: media
+license: MIT
+tags: [playwright, recording, browser, qa, demo]
+requires:
+  - "Node.js 18+"
+  - "Playwright"
+  - "ffmpeg"
+tested: schema-only
+tested_note: Frontmatter and docs validated; recorder not executed by this repo.
 ---
 
 # Playwright Screen Recorder — No Vision Model Needed
