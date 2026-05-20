@@ -3,24 +3,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Community-authored Hermes skills in a glass-morphism vault. Browse, install, and remove community skills.">
+  <meta name="description" content="A generated Hermes community skill registry with clear provenance, review status, and static install commands.">
   <meta name="keywords" content="Hermes, skills, community, vault, install, remove, agent, Yasuui">
-  <meta name="author" content="Yasuui">
+  <meta name="author" content="Hermes Community Skills">
   <meta name="robots" content="index, follow">
   <meta property="og:title" content="Hermes Vault — Community Skills">
-  <meta property="og:description" content="Community-authored Hermes skills in a glass-morphism vault.">
+  <meta property="og:description" content="Generated community skill registry with clear provenance and review status.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://yasuui.github.io/hermes-community-skills/">
+  <meta property="og:url" content="https://hermes-community-skills.vercel.app/">
+  <meta property="og:image" content="https://hermes-community-skills.vercel.app/assets/registry-preview.svg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Hermes Vault — Community Skills">
-  <meta name="twitter:description" content="Community-authored Hermes skills in a clean vault view.">
+  <meta name="twitter:description" content="Generated community skill registry with clear provenance and review status.">
+  <meta name="twitter:image" content="https://hermes-community-skills.vercel.app/assets/registry-preview.svg">
   <meta name="theme-color" content="#07080c">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
   <title>Hermes Vault — Community Skills</title>
   <link rel="stylesheet" href="/style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 </head>
 <body class="page page--community" data-page="community" data-catalog="/data/community.json" data-managed-label="Hermes-managed">
   <header class="topbar">
@@ -33,6 +35,7 @@
         <a class="tab tab--active" href="/" aria-current="page">Community</a>
         <a class="tab" href="/built-in/">Hermes-managed</a>
         <a class="tab" href="https://github.com/Yasuui/hermes-community-skills" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <span class="star-pill" data-github-stars hidden>Stars</span>
       </nav>
     </div>
   </header>
@@ -40,11 +43,16 @@
   <main class="skills-shell">
     <section class="hero">
       <div class="hero__copy">
-        <p class="eyebrow">Community first</p>
-        <h1>Community Skills</h1>
+        <p class="eyebrow">Generated registry</p>
+        <p class="hero__signal">Static · Provenance-aware · Review honest</p>
+        <h1>Community skills with receipts.</h1>
         <p class="hero__lede">
-          Skills made by Yasuui and contributors. The built-in Hermes catalog lives on the other page so there is no provenance soup.
+          This catalog is generated from `skills/community/*/SKILL.md` and an explicit provenance override file. Verified creators are labeled only when the repository has evidence; everything else is flagged for review.
         </p>
+        <div class="hero__actions">
+          <a class="button button--primary" href="#community-title">Browse catalog</a>
+          <a class="button button--soft" href="/built-in/">See Hermes-managed</a>
+        </div>
         <div class="hero__stats" aria-label="Community catalog stats">
           <article class="stat-card">
             <span id="statTotalValue" class="stat-card__value">—</span>
@@ -64,13 +72,20 @@
       <aside class="hero__aside">
         <div class="note-card">
           <h2>What "tested" means</h2>
-          <p>Community skills get a visible tested badge. Today that means schema and docs were validated; runtime execution is not claimed unless the badge says so.</p>
+          <p>Schema-only means the registry and docs shape were validated. Runtime claims appear only when a skill or override explicitly supports them.</p>
         </div>
         <div class="note-card note-card--soft">
-          <h2>Remove fast</h2>
-          <p>Every row includes copy buttons for install and remove, plus a dialog with the manual fallback if you copied the skill into a profile by hand.</p>
+          <h2>Trust model</h2>
+          <p>Creator, source URL, maturity, support status, and review gaps live in the detail dialog instead of being flattened into a noisy card.</p>
         </div>
       </aside>
+    </section>
+
+    <section class="trust-strip" aria-label="Catalog guarantees">
+      <span class="trust-pill">Generated catalog</span>
+      <span class="trust-pill">Manual-review flags</span>
+      <span class="trust-pill">Verified creator links only</span>
+      <span class="trust-pill">⌘K / Ctrl+K search</span>
     </section>
 
     <section class="toolbar" aria-label="Search and filters">
@@ -80,6 +95,16 @@
       </label>
       <button id="clearFilters" class="button button--ghost" type="button">Clear</button>
       <div id="categoryFilters" class="chips" role="tablist" aria-label="Filter by category"></div>
+    </section>
+
+    <section id="featuredSpotlight" class="panel panel--spotlight" aria-labelledby="featured-title">
+      <div class="panel__header">
+        <div>
+          <h2 id="featured-title">Start with the strongest picks</h2>
+          <p class="panel__subtle">Featured skills get a faster, more visual browse path before you drop into the full table.</p>
+        </div>
+      </div>
+      <div id="featuredGrid" class="featured-grid"></div>
     </section>
 
     <section class="panel" aria-labelledby="community-title">
@@ -95,7 +120,7 @@
           <thead>
             <tr>
               <th scope="col">Skill</th>
-              <th scope="col">Creator</th>
+              <th scope="col">Provenance</th>
               <th scope="col">Category</th>
               <th scope="col">Tested</th>
               <th scope="col">Install</th>
@@ -115,7 +140,7 @@
       <div class="panel__header">
         <div>
           <h2>Quick commands</h2>
-          <p class="panel__subtle">Copy these when you want to remove a community skill without hunting through menus.</p>
+          <p class="panel__subtle">Install or remove skills directly; inspect each detail dialog before trusting external workflows.</p>
         </div>
       </div>
       <div class="command-grid">
@@ -146,7 +171,7 @@
 
   <footer class="footer">
     <span>Hermes Vault</span>
-    <span>Created by @Yasuui</span>
+    <span>Generated from in-repo skill files</span>
   </footer>
 
   <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true" hidden></div>

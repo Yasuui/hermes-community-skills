@@ -54,7 +54,8 @@ const state = {
   search: '',
   category: 'All',
   featured: new Set(),
-  categories: []
+  categories: [],
+  catalogMeta: {}
 };
 
 function cleanString(value) {
@@ -132,7 +133,7 @@ function commandText(kind, skill) {
   const name = cleanString(skill.name);
   if (pageMode === 'community') {
     if (kind === 'install') {
-      return `hermes skills install https://raw.githubusercontent.com/Yasuui/hermes-community-skills/main/skills/community/${encodeURIComponent(name)}/SKILL.md`;
+      return `hermes skills install ${skill.install_url || `https://raw.githubusercontent.com/Yasuui/hermes-community-skills/main/skills/community/${encodeURIComponent(name)}/SKILL.md`}`;
     }
     if (kind === 'remove') {
       return `hermes skills uninstall ${name}`;
@@ -203,7 +204,7 @@ function validateSkill(skill) {
   if (!skill || typeof skill !== 'object') return false;
 
   const baseRequired = pageMode === 'community'
-    ? ['name', 'category', 'description', 'author']
+    ? ['name', 'category', 'description']
     : ['name', 'category', 'description', 'tier'];
 
   for (const field of baseRequired) {
@@ -227,15 +228,32 @@ function validateSkill(skill) {
 }
 
 function normalizeSkill(skill) {
+  const creator = skill.creator && typeof skill.creator === 'object' ? skill.creator : {};
   return {
     name: cleanString(skill.name),
+    title: cleanString(skill.title || skill.name),
     category: cleanString(skill.category),
     description: cleanString(skill.description),
     author: cleanString(skill.author || ''),
+    creator: {
+      handle: cleanString(creator.handle || skill.author || ''),
+      url: cleanString(creator.url || ''),
+      verified: creator.verified === true,
+      evidence: cleanString(creator.evidence || '')
+    },
+    version: cleanString(skill.version || ''),
+    maturity: cleanString(skill.maturity || skill.status || ''),
+    manual_review: skill.manual_review === true,
+    review_notes: Array.isArray(skill.review_notes) ? skill.review_notes.map((note) => cleanString(note)).filter(Boolean) : [],
+    maintainer: cleanString(skill.maintainer || ''),
+    upgraded_by: cleanString(skill.upgraded_by || ''),
+    source_url: cleanString(skill.source_url || ''),
+    repository_path: cleanString(skill.repository_path || ''),
+    install_url: cleanString(skill.install_url || ''),
     tier: cleanString(skill.tier || ''),
     tags: Array.isArray(skill.tags) ? skill.tags.map((tag) => cleanString(String(tag))).filter(Boolean) : [],
-    tested: cleanString(skill.tested || ''),
-    tested_note: cleanString(skill.tested_note || skill.testedNote || ''),
+    tested: cleanString(skill.test_status || skill.tested || ''),
+    tested_note: cleanString(skill.test_note || skill.tested_note || skill.testedNote || ''),
     featured: false
   };
 }
@@ -254,6 +272,7 @@ async function loadCatalog() {
     }
 
     const data = await response.json();
+    state.catalogMeta = data && typeof data === 'object' ? data : {};
     const skillContainer = data && typeof data.skills === 'object' && !Array.isArray(data.skills) ? data.skills : null;
     const rawSkills = Array.isArray(data.skills)
       ? data.skills
@@ -403,7 +422,15 @@ function applyFilters() {
   state.filteredSkills = state.skills.filter((skill) => matchesSearch(skill) && matchesCategory(skill));
   updateResultsText();
   renderCategoryFilters();
+  renderFeaturedSpotlight();
   renderTable();
+}
+
+function syncManagedEmptyState() {
+  const isManagedEmpty = pageMode === 'managed'
+    && state.catalogMeta?.catalog_status?.managed === 'under-reconstruction'
+    && state.skills.length === 0;
+  document.body.classList.toggle('page--managed-empty', Boolean(isManagedEmpty));
 }
 
 function updateResultsText() {
@@ -413,12 +440,17 @@ function updateResultsText() {
   const total = state.skills.length;
   const showing = state.filteredSkills.length;
   const label = pageMode === 'community' ? 'community' : managedLabel;
+  const status = state.catalogMeta?.catalog_status?.managed;
 
   if (state.search || state.category !== 'All') {
     resultText.textContent = `Showing ${showing} of ${total} ${label} skills`;
+  } else if (pageMode === 'managed' && status === 'under-reconstruction') {
+    resultText.textContent = state.catalogMeta.catalog_status.managed_note || 'Managed catalog is under reconstruction.';
   } else {
     resultText.textContent = `${total} ${label} skills available`;
   }
+
+  syncManagedEmptyState();
 }
 
 function renderTable() {
@@ -430,6 +462,13 @@ function renderTable() {
 
   if (state.filteredSkills.length === 0) {
     if (emptyState) emptyState.hidden = false;
+    if (pageMode === 'managed' && state.catalogMeta?.catalog_status?.managed === 'under-reconstruction') {
+      emptyState.innerHTML = '';
+      emptyState.appendChild(createEl('div', { className: 'empty-state__content' }, [
+        createEl('strong', { text: 'Managed catalog under reconstruction' }),
+        createEl('p', { text: state.catalogMeta.catalog_status.managed_note || 'No trusted managed catalog is available in this repository yet.' })
+      ]));
+    }
     return;
   }
 
@@ -437,6 +476,71 @@ function renderTable() {
 
   for (const skill of state.filteredSkills) {
     tbody.appendChild(pageMode === 'community' ? createCommunityRow(skill) : createManagedRow(skill));
+  }
+}
+
+function renderFeaturedSpotlight() {
+  const spotlight = document.getElementById('featuredSpotlight');
+  const grid = document.getElementById('featuredGrid');
+  if (!spotlight || !grid) return;
+
+  grid.innerHTML = '';
+
+  const source = (state.search || state.category !== 'All') ? state.filteredSkills : state.skills;
+  const featuredSkills = source.filter((skill) => skill.featured).slice(0, 4);
+
+  if (featuredSkills.length === 0) {
+    spotlight.hidden = true;
+    return;
+  }
+
+  spotlight.hidden = false;
+
+  for (const skill of featuredSkills) {
+    const top = createEl('div', { className: 'featured-card__top' }, [
+      createCategoryBadge(skill.category),
+      pageMode === 'community'
+        ? createBadge(formatTestedLabel(skill.tested), skill.tested && skill.tested !== 'not-tested' ? 'badge badge--tested' : 'badge badge--muted')
+        : createBadge(tierMeta[skill.tier]?.label || 'Official', tierMeta[skill.tier]?.className || 'badge badge--official')
+    ]);
+
+    const tagWrap = createEl('div', { className: 'featured-card__tags' });
+    for (const tag of skill.tags.slice(0, 3)) {
+      tagWrap.appendChild(createBadge(tag, 'badge badge--tag'));
+    }
+
+    const commandKind = pageMode === 'community' ? 'install' : 'use';
+    const commandLabel = pageMode === 'community' ? 'Copy install' : 'Copy prompt';
+
+    const card = createEl('article', { className: 'featured-card' }, [
+      top,
+      createEl('button', {
+        className: 'featured-card__title',
+        text: skill.name,
+        type: 'button',
+        dataset: { skill: skill.name },
+        title: 'Open skill details'
+      }),
+      createEl('p', { className: 'featured-card__description', text: skill.description }),
+      tagWrap,
+      createEl('div', { className: 'featured-card__footer' }, [
+        createEl('span', {
+          className: 'featured-card__meta',
+          text: pageMode === 'community' ? creatorLabel(skill) : 'Hermes Agent'
+        }),
+        createEl('div', { className: 'featured-card__actions' }, [
+          commandButton(commandLabel, commandText(commandKind, skill), 'primary'),
+          createEl('button', {
+            className: 'action-button action-button--secondary',
+            text: 'Details',
+            type: 'button',
+            dataset: { skill: skill.name }
+          })
+        ])
+      ])
+    ]);
+
+    grid.appendChild(card);
   }
 }
 
@@ -461,21 +565,14 @@ function createCommunityRow(skill) {
     createEl('div', { className: 'skill-stack' }, [
       createEl('div', { className: 'skill-stack__title' }, [
         skillNameButton(skill),
-        skill.featured ? createBadge('Featured', 'badge badge--featured') : null
+        skill.featured ? createBadge('Featured', 'badge badge--featured') : null,
+        skill.manual_review ? createBadge('Review', 'badge badge--review', 'Needs manual provenance review') : null
       ]),
-      createEl('div', { className: 'skill-stack__meta', text: `ID: ${skill.name}` })
+      createEl('div', { className: 'skill-stack__meta', text: metaLine(skill) })
     ])
   ]);
 
-  const creatorCell = createEl('td', { className: 'cell', attrs: { 'data-label': 'Creator' } }, [
-    createEl('a', {
-      className: 'creator-link',
-      text: `@${skill.author}`,
-      href: `https://github.com/${skill.author}`,
-      target: '_blank',
-      rel: 'noopener noreferrer'
-    })
-  ]);
+  const creatorCell = createEl('td', { className: 'cell', attrs: { 'data-label': 'Provenance' } }, [createCreatorNode(skill)]);
 
   const categoryCell = createEl('td', { className: 'cell', attrs: { 'data-label': 'Category' } }, [createCategoryBadge(skill.category)]);
 
@@ -537,7 +634,35 @@ function formatTestedLabel(value) {
   if (!value) return 'Not tested';
   if (value === 'schema-only') return 'Schema only';
   if (value === 'runtime') return 'Runtime tested';
+  if (value === 'not-tested') return 'Not tested';
+  if (value === 'not-applicable') return 'N/A';
   return value.replace(/-/g, ' ').replace(/\b\w/g, (m) => m.toUpperCase());
+}
+
+function creatorLabel(skill) {
+  return skill.creator.handle ? `@${skill.creator.handle}` : 'Manual review';
+}
+
+function createCreatorNode(skill) {
+  const label = creatorLabel(skill);
+  const className = skill.creator.verified ? 'creator-link creator-link--verified' : 'creator-link creator-link--muted';
+  const textNode = skill.creator.url
+    ? createEl('a', { className, text: label, href: skill.creator.url, target: '_blank', rel: 'noopener noreferrer' })
+    : createEl('span', { className, text: label });
+  return createEl('div', { className: 'provenance-stack' }, [
+    textNode,
+    createEl('span', {
+      className: 'cell__meta',
+      text: skill.creator.verified ? 'Verified by repo evidence' : 'Attribution needs review'
+    })
+  ]);
+}
+
+function metaLine(skill) {
+  const bits = [`ID: ${skill.name}`];
+  if (skill.version) bits.push(`v${skill.version}`);
+  if (skill.maturity) bits.push(skill.maturity.replace(/-/g, ' '));
+  return bits.join(' · ');
 }
 
 function commandButton(label, command, variant = 'secondary') {
@@ -564,9 +689,12 @@ function openSkillDialog(skill) {
   const metaGrid = createEl('div', { className: 'skill-dialog__meta' });
   if (pageMode === 'community') {
     metaGrid.append(
-      createMetaTile('Creator', `@${skill.author}`),
+      createMetaTile('Creator', creatorLabel(skill)),
+      createMetaTile('Version', skill.version || 'Manual review'),
       createMetaTile('Category', skill.category),
-      createMetaTile('Tested', formatTestedLabel(skill.tested))
+      createMetaTile('Tested', formatTestedLabel(skill.tested)),
+      createMetaTile('Maturity', skill.maturity || 'Manual review'),
+      createMetaTile('Provenance', skill.creator.verified ? 'Verified' : 'Manual review')
     );
   } else {
     metaGrid.append(
@@ -590,6 +718,19 @@ function openSkillDialog(skill) {
 
   const commands = createEl('div', { className: 'skill-dialog__commands' });
   if (pageMode === 'community') {
+    const provenanceItems = [
+      `Path: ${skill.repository_path || 'unknown'}`,
+      `Creator evidence: ${skill.creator.evidence || 'Manual review required'}`
+    ];
+    if (skill.source_url) provenanceItems.push(`External source: ${skill.source_url}`);
+    if (skill.maintainer) provenanceItems.push(`Maintainer: ${skill.maintainer}`);
+    if (skill.review_notes.length > 0) provenanceItems.push(`Review flags: ${skill.review_notes.join(', ')}`);
+
+    body.appendChild(createEl('div', { className: 'skill-dialog__section' }, [
+      createEl('h3', { text: 'Provenance' }),
+      createEl('ul', { className: 'provenance-list' }, provenanceItems.map((item) => createEl('li', { text: item })))
+    ]));
+
     commands.append(
       createCommandBlock('Install', commandText('install', skill)),
       createCommandBlock('Remove', commandText('remove', skill)),
@@ -622,6 +763,24 @@ function openSkillDialog(skill) {
     dialog.showModal();
   } else {
     dialog.setAttribute('open', '');
+  }
+}
+
+async function loadGithubStars() {
+  const targets = document.querySelectorAll('[data-github-stars]');
+  if (targets.length === 0) return;
+  try {
+    const response = await fetch('https://api.github.com/repos/Yasuui/hermes-community-skills', { cache: 'no-store' });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const data = await response.json();
+    const count = Number(data.stargazers_count || 0);
+    const label = count >= 1000 ? `${(count / 1000).toFixed(1)}k` : String(count);
+    targets.forEach((target) => {
+      target.textContent = `${label} stars`;
+      target.hidden = false;
+    });
+  } catch (error) {
+    console.warn('GitHub star count unavailable', error);
   }
 }
 
@@ -743,10 +902,12 @@ async function initialize() {
   updateStats();
   renderCategoryFilters();
   updateResultsText();
+  renderFeaturedSpotlight();
   renderTable();
   setupSearch();
   setupDelegation();
   setupDialogClose();
+  loadGithubStars();
 }
 
 document.addEventListener('DOMContentLoaded', initialize);
