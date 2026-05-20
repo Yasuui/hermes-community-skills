@@ -8,7 +8,9 @@
         "macos",
         "productivity",
         "notes"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     },
     {
       "name": "apple-reminders",
@@ -18,7 +20,9 @@
         "macos",
         "productivity",
         "tasks"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     },
     {
       "name": "findmy",
@@ -28,7 +32,9 @@
         "macos",
         "tracking",
         "devices"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     },
     {
       "name": "imessage",
@@ -38,7 +44,9 @@
         "macos",
         "messaging",
         "sms"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     },
     {
       "name": "macos-computer-use",
@@ -48,7 +56,9 @@
         "macos",
         "automation",
         "gui"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     },
     {
       "name": "claude-code",
@@ -58,7 +68,9 @@
         "coding",
         "claude",
         "automation"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     },
     {
       "name": "codex",
@@ -68,7 +80,9 @@
         "coding",
         "openai",
         "automation"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     },
     {
       "name": "delegation-toolchain",
@@ -78,7 +92,9 @@
         "orchestration",
         "routing",
         "workflow"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     },
     {
       "name": "hermes-agent",
@@ -88,7 +104,9 @@
         "config",
         "setup",
         "hermes"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     },
     {
       "name": "opencode",
@@ -98,7 +116,9 @@
         "coding",
         "opencode",
         "automation"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     },
     {
       "name": "architecture-diagram",
@@ -108,7 +128,9 @@
         "diagrams",
         "svg",
         "infrastructure"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     },
     {
       "name": "ascii-art",
@@ -118,7 +140,9 @@
         "ascii",
         "terminal",
         "art"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     },
     {
       "name": "ascii-video",
@@ -128,7 +152,9 @@
         "video",
         "ascii",
         "animation"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     },
     {
       "name": "baoyu-comic",
@@ -138,7 +164,9 @@
         "comics",
         "education",
         "visual"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     },
     {
       "name": "baoyu-infographic",
@@ -148,7 +176,9 @@
         "infographic",
         "data-viz",
         "design"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     },
     {
       "name": "claude-design",
@@ -158,7 +188,9 @@
         "html",
         "design",
         "prototyping"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     },
     {
       "name": "comfyui",
@@ -168,7 +200,9 @@
         "ai-art",
         "image-gen",
         "comfyui"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     },
     {
       "name": "design-md",
@@ -178,7 +212,9 @@
         "design-tokens",
         "spec",
         "google"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     },
     {
       "name": "excalidraw",
@@ -188,7 +224,9 @@
         "diagrams",
         "whiteboard",
         "hand-drawn"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     },
     {
       "name": "humanizer",
@@ -198,7 +236,9 @@
         "writing",
         "editing",
         "tone"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     },
     {
       "name": "ideation",
@@ -208,7 +248,9 @@
         "brainstorm",
         "ideas",
         "creativity"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     },
     {
       "name": "manim-video",
@@ -218,7 +260,9 @@
         "animation",
         "math",
         "video"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     },
     {
       "name": "p5js",
@@ -228,7 +272,9 @@
         "generative-art",
         "canvas",
         "creative-coding"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     },
     {
       "name": "pixel-art",
@@ -238,7 +284,9 @@
         "pixel-art",
         "retro",
         "game-dev"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     },
     {
       "name": "popular-web-designs",
@@ -248,7 +296,9 @@
         "design-systems",
         "css",
         "ui"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     },
     {
       "name": "pretext",
@@ -258,7 +308,9 @@
         "typography",
         "ascii",
         "creative-coding"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     },
     {
       "name": "sketch",
@@ -268,7 +320,9 @@
         "mockup",
         "prototyping",
         "design"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     },
     {
       "name": "songwriting-and-ai-music",
@@ -278,7 +332,9 @@
         "music",
         "suno",
         "songwriting"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     },
     {
       "name": "touchdesigner-mcp",
@@ -288,7 +344,9 @@
         "touchdesigner",
         "visuals",
         "mcp"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     },
     {
       "name": "jupyter-live-kernel",
@@ -298,7 +356,9 @@
         "jupyter",
         "python",
         "data"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     },
     {
       "name": "gateway-connectivity",
@@ -308,7 +368,9 @@
         "debugging",
         "gateway",
         "networking"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     },
     {
       "name": "gateway-process-management",
@@ -318,7 +380,9 @@
         "process",
         "monitoring",
         "gateway"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     },
     {
       "name": "hermes-admin-inspection",
@@ -328,7 +392,9 @@
         "admin",
         "troubleshooting",
         "inspection"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     },
     {
       "name": "hq-resilience",
@@ -338,7 +404,9 @@
         "health",
         "self-healing",
         "monitoring"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     },
     {
       "name": "kanban-orchestrator",
@@ -348,7 +416,9 @@
         "kanban",
         "orchestration",
         "workflow"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     },
     {
       "name": "kanban-worker",
@@ -358,7 +428,9 @@
         "kanban",
         "worker",
         "patterns"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     },
     {
       "name": "memory-providers",
@@ -368,7 +440,9 @@
         "memory",
         "providers",
         "config"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     },
     {
       "name": "memory-wiki-health",
@@ -378,7 +452,9 @@
         "memory",
         "wiki",
         "health"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     },
     {
       "name": "orchestrator-efficiency-rules",
@@ -388,7 +464,9 @@
         "efficiency",
         "tokens",
         "orchestration"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     },
     {
       "name": "playwright-screen-recorder",
@@ -398,7 +476,9 @@
         "playwright",
         "recording",
         "demo"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     },
     {
       "name": "webhook-subscriptions",
@@ -408,7 +488,9 @@
         "webhooks",
         "events",
         "automation"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     },
     {
       "name": "himalaya",
@@ -418,7 +500,9 @@
         "email",
         "imap",
         "terminal"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     },
     {
       "name": "minecraft-modpack-server",
@@ -428,7 +512,9 @@
         "minecraft",
         "server",
         "gaming"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     },
     {
       "name": "pokemon-player",
@@ -438,7 +524,9 @@
         "pokemon",
         "emulator",
         "gaming"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     },
     {
       "name": "codebase-inspection",
@@ -448,7 +536,9 @@
         "codebase",
         "metrics",
         "analysis"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     },
     {
       "name": "github-auth",
@@ -458,7 +548,9 @@
         "github",
         "auth",
         "setup"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     },
     {
       "name": "github-code-review",
@@ -468,7 +560,9 @@
         "github",
         "code-review",
         "prs"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     },
     {
       "name": "github-issues",
@@ -478,7 +572,9 @@
         "github",
         "issues",
         "triage"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     },
     {
       "name": "github-pr-workflow",
@@ -488,7 +584,9 @@
         "github",
         "prs",
         "workflow"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     },
     {
       "name": "github-repo-management",
@@ -498,7 +596,9 @@
         "github",
         "repos",
         "git"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     },
     {
       "name": "github-workflow-automation",
@@ -508,7 +608,9 @@
         "github",
         "automation",
         "ci-cd"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     },
     {
       "name": "native-mcp",
@@ -518,7 +620,9 @@
         "mcp",
         "tools",
         "integration"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     },
     {
       "name": "gif-search",
@@ -528,7 +632,9 @@
         "gif",
         "search",
         "media"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     },
     {
       "name": "heartmula",
@@ -538,7 +644,9 @@
         "music",
         "generation",
         "suno"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     },
     {
       "name": "songsee",
@@ -548,7 +656,9 @@
         "audio",
         "spectrogram",
         "analysis"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     },
     {
       "name": "spotify",
@@ -558,7 +668,9 @@
         "spotify",
         "music",
         "playback"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     },
     {
       "name": "youtube-content",
@@ -568,7 +680,9 @@
         "youtube",
         "transcripts",
         "content"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     },
     {
       "name": "audiocraft-audio-generation",
@@ -578,7 +692,9 @@
         "audio",
         "music-gen",
         "ai"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     },
     {
       "name": "axolotl",
@@ -588,7 +704,9 @@
         "fine-tuning",
         "lora",
         "training"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     },
     {
       "name": "dspy",
@@ -598,7 +716,9 @@
         "dspy",
         "prompts",
         "rag"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     },
     {
       "name": "evaluating-llms-harness",
@@ -608,7 +728,9 @@
         "benchmarking",
         "evaluation",
         "llm"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     },
     {
       "name": "fine-tuning-with-trl",
@@ -618,7 +740,9 @@
         "rlhf",
         "fine-tuning",
         "training"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     },
     {
       "name": "huggingface-hub",
@@ -628,7 +752,9 @@
         "huggingface",
         "models",
         "datasets"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     },
     {
       "name": "llama-cpp",
@@ -638,7 +764,9 @@
         "inference",
         "gguf",
         "local"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     },
     {
       "name": "obliteratus",
@@ -648,7 +776,9 @@
         "uncensoring",
         "llm",
         "safety"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     },
     {
       "name": "outlines",
@@ -658,7 +788,9 @@
         "structured-output",
         "json",
         "llm"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     },
     {
       "name": "segment-anything-model",
@@ -668,7 +800,9 @@
         "segmentation",
         "vision",
         "sam"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     },
     {
       "name": "serving-llms-vllm",
@@ -678,7 +812,9 @@
         "serving",
         "vllm",
         "inference"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     },
     {
       "name": "unsloth",
@@ -688,7 +824,9 @@
         "fine-tuning",
         "optimization",
         "lora"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     },
     {
       "name": "weights-and-biases",
@@ -698,7 +836,9 @@
         "experiment-tracking",
         "ml",
         "dashboards"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     },
     {
       "name": "obsidian",
@@ -708,7 +848,9 @@
         "obsidian",
         "notes",
         "vault"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     },
     {
       "name": "wiki-llm",
@@ -718,7 +860,9 @@
         "wiki",
         "knowledge",
         "second-brain"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     },
     {
       "name": "wiki-llm-vault-management",
@@ -728,7 +872,9 @@
         "wiki",
         "vault",
         "maintenance"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     },
     {
       "name": "airtable",
@@ -738,7 +884,9 @@
         "airtable",
         "database",
         "api"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     },
     {
       "name": "google-workspace",
@@ -748,7 +896,9 @@
         "google",
         "gmail",
         "calendar"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     },
     {
       "name": "linear",
@@ -758,7 +908,9 @@
         "linear",
         "issues",
         "project-management"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     },
     {
       "name": "maps",
@@ -768,7 +920,9 @@
         "maps",
         "geocoding",
         "routing"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     },
     {
       "name": "nano-pdf",
@@ -778,7 +932,9 @@
         "pdf",
         "editing",
         "documents"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     },
     {
       "name": "notion",
@@ -788,7 +944,9 @@
         "notion",
         "api",
         "productivity"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     },
     {
       "name": "ocr-and-documents",
@@ -798,7 +956,9 @@
         "ocr",
         "pdf",
         "extraction"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     },
     {
       "name": "powerpoint",
@@ -808,7 +968,9 @@
         "powerpoint",
         "presentations",
         "office"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     },
     {
       "name": "teams-meeting-pipeline",
@@ -818,7 +980,9 @@
         "teams",
         "meetings",
         "summarization"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     },
     {
       "name": "godmode",
@@ -828,7 +992,9 @@
         "jailbreak",
         "security",
         "red-team"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     },
     {
       "name": "arxiv",
@@ -838,7 +1004,9 @@
         "arxiv",
         "papers",
         "research"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     },
     {
       "name": "blogwatcher",
@@ -848,7 +1016,9 @@
         "rss",
         "monitoring",
         "blogs"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     },
     {
       "name": "polymarket",
@@ -858,7 +1028,9 @@
         "prediction-markets",
         "polymarket",
         "data"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     },
     {
       "name": "research-paper-writing",
@@ -868,7 +1040,9 @@
         "papers",
         "ml",
         "academic"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     },
     {
       "name": "openhue",
@@ -878,7 +1052,9 @@
         "hue",
         "lights",
         "smart-home"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     },
     {
       "name": "xurl",
@@ -888,7 +1064,9 @@
         "twitter",
         "social",
         "api"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     },
     {
       "name": "debugging-hermes-tui-commands",
@@ -898,7 +1076,9 @@
         "debugging",
         "tui",
         "hermes"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     },
     {
       "name": "hermes-agent-skill-authoring",
@@ -908,7 +1088,9 @@
         "skills",
         "authoring",
         "hermes"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     },
     {
       "name": "node-inspect-debugger",
@@ -918,7 +1100,9 @@
         "node",
         "debugging",
         "devtools"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     },
     {
       "name": "plan",
@@ -928,7 +1112,9 @@
         "planning",
         "documentation",
         "workflow"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     },
     {
       "name": "python-debugpy",
@@ -938,7 +1124,9 @@
         "python",
         "debugging",
         "dap"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     },
     {
       "name": "requesting-code-review",
@@ -948,7 +1136,9 @@
         "code-review",
         "security",
         "quality"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     },
     {
       "name": "reviewer-toolkit",
@@ -958,7 +1148,9 @@
         "review",
         "audit",
         "toolkit"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     },
     {
       "name": "spike",
@@ -968,7 +1160,9 @@
         "experiment",
         "prototype",
         "validation"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     },
     {
       "name": "subagent-driven-development",
@@ -978,7 +1172,9 @@
         "subagents",
         "delegation",
         "workflow"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     },
     {
       "name": "systematic-debugging",
@@ -988,7 +1184,9 @@
         "debugging",
         "root-cause",
         "methodology"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     },
     {
       "name": "test-driven-development",
@@ -998,7 +1196,9 @@
         "tdd",
         "testing",
         "methodology"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     },
     {
       "name": "writing-plans",
@@ -1008,7 +1208,9 @@
         "planning",
         "implementation",
         "documentation"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     },
     {
       "name": "daily-debrief-alpha",
@@ -1018,7 +1220,9 @@
         "briefing",
         "morning",
         "alpha"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     },
     {
       "name": "dogfood",
@@ -1028,7 +1232,9 @@
         "qa",
         "testing",
         "exploratory"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     },
     {
       "name": "yuanbao",
@@ -1038,7 +1244,9 @@
         "yuanbao",
         "social",
         "groups"
-      ]
+      ],
+      "tier": "official",
+      "author": "Hermes Agent"
     }
   ],
   "count": 104
