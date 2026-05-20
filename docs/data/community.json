@@ -1,7 +1,7 @@
 {
   "name": "hermes-community-skills",
   "version": "1.1.0",
-  "description": "Community-curated skills directory for Hermes Agent — discover, share, and install skills beyond the built-in catalog.",
+  "description": "Community-curated skills directory for Hermes Agent \u2014 discover, share, and install skills beyond the built-in catalog.",
   "repository": "https://github.com/Yasuui/hermes-community-skills",
   "website": "https://Yasuui.github.io/hermes-community-skills",
   "skills": {
@@ -9,9 +9,17 @@
       "playwright-screen-recorder",
       "hermes-admin-inspection",
       "daily-debrief-alpha",
-      "daily-note-generator"
+      "daily-note-generator",
+      "browse-sh",
+      "community-skills-marketplace",
+      "model-switch-cobuddy",
+      "trading-pulse",
+      "sandbox-pressure-test",
+      "evolve-bug-fix-may18",
+      "nextjs-safe-parallel-work",
+      "swiftui-macos-production"
     ],
-    "count": 4,
+    "count": 12,
     "managed_count": 105,
     "built-in": [],
     "community": [
@@ -19,8 +27,14 @@
         "name": "playwright-screen-recorder",
         "author": "Yasuui",
         "category": "media",
-        "description": "Record browser UX flows and cinematic product demos — no vision model needed.",
-        "tags": ["playwright", "recording", "browser", "qa", "demo"],
+        "description": "Record browser UX flows and cinematic product demos \u2014 no vision model needed.",
+        "tags": [
+          "playwright",
+          "recording",
+          "browser",
+          "qa",
+          "demo"
+        ],
         "tested": "schema-only",
         "tested_note": "Frontmatter and docs validated; no runtime execution."
       },
@@ -29,7 +43,12 @@
         "author": "Yasuui",
         "category": "devops",
         "description": "Inspect, audit, and troubleshoot Hermes Agent profiles, memory storage, and installation layout.",
-        "tags": ["devops", "administration", "inspection", "troubleshooting"],
+        "tags": [
+          "devops",
+          "administration",
+          "inspection",
+          "troubleshooting"
+        ],
         "tested": "schema-only",
         "tested_note": "Frontmatter and docs validated; no runtime execution."
       },
@@ -38,7 +57,12 @@
         "author": "Yasuui",
         "category": "productivity",
         "description": "Morning briefing: session rehash, tech news digest, and alpha opportunity scanning.",
-        "tags": ["briefing", "memory", "morning-routine", "alpha"],
+        "tags": [
+          "briefing",
+          "memory",
+          "morning-routine",
+          "alpha"
+        ],
         "tested": "schema-only",
         "tested_note": "Frontmatter and docs validated; no runtime execution."
       },
@@ -47,9 +71,118 @@
         "author": "Yasuui",
         "category": "note-taking",
         "description": "Generates daily notes for wiki-llm with summary, tasks, focus, token usage, and model tracking.",
-        "tags": ["daily", "wiki-llm", "tracking", "automation"],
+        "tags": [
+          "daily",
+          "wiki-llm",
+          "tracking",
+          "automation"
+        ],
         "tested": "schema-only",
         "tested_note": "Frontmatter and docs validated; no runtime execution."
+      },
+      {
+        "name": "browse-sh",
+        "author": "Yasuui",
+        "category": "web",
+        "description": "Browse and install from the open-source browse.sh skill catalog with 171+ community skills \u2014 one-stop discovery.",
+        "tags": [
+          "browse",
+          "catalog",
+          "discovery"
+        ],
+        "tested": "schema-only",
+        "tested_note": "Frontmatter and docs validated; no runtime execution."
+      },
+      {
+        "name": "community-skills-marketplace",
+        "author": "Yasuui",
+        "category": "productivity",
+        "description": "Design, curate, and ship a Hermes community skill marketplace with featured, proven, and security-reviewed tiers.",
+        "tags": [
+          "marketplace",
+          "curation",
+          "publishing"
+        ],
+        "tested": "schema-only",
+        "tested_note": "Frontmatter and docs validated; no runtime execution."
+      },
+      {
+        "name": "model-switch-cobuddy",
+        "author": "Yasuui",
+        "category": "ai",
+        "description": "Smart model routing and fallback management across OpenRouter, Grok, Gemini, and local providers.",
+        "tags": [
+          "models",
+          "routing",
+          "providers"
+        ],
+        "tested": "schema-only",
+        "tested_note": "Frontmatter and docs validated; no runtime execution."
+      },
+      {
+        "name": "trading-pulse",
+        "author": "Yasuui",
+        "category": "finance",
+        "description": "Self-improving trading agent for Avantis perps on Base \u2014 backtest, execute, and report.",
+        "tags": [
+          "trading",
+          "defi",
+          "base"
+        ],
+        "tested": "schema-only",
+        "tested_note": "Schema validated; paper-trading only."
+      },
+      {
+        "name": "sandbox-pressure-test",
+        "author": "Yasuui",
+        "category": "devops",
+        "description": "Pre-live stress test methodology for deployed agents \u2014 100-trade worst-case scenario simulation.",
+        "tags": [
+          "testing",
+          "stress-test",
+          "qa"
+        ],
+        "tested": "schema-only",
+        "tested_note": "Methodology validated; run reports reviewed."
+      },
+      {
+        "name": "evolve-bug-fix-may18",
+        "author": "Yasuui",
+        "category": "development",
+        "description": "Root cause analysis and fix for KeyError on strategy_name in Evolve trading agent \u2014 complete debugging case study.",
+        "tags": [
+          "debugging",
+          "bug-fix",
+          "case-study"
+        ],
+        "tested": "runtime",
+        "tested_note": "Fix verified in production deployment."
+      },
+      {
+        "name": "nextjs-safe-parallel-work",
+        "author": "Yasuui",
+        "category": "web",
+        "description": "Safe concurrent editing patterns when multiple terminals, agents, and services touch the same Next.js codebase.",
+        "tags": [
+          "nextjs",
+          "concurrency",
+          "workflow"
+        ],
+        "tested": "schema-only",
+        "tested_note": "Workflow patterns validated."
+      },
+      {
+        "name": "swiftui-macos-production",
+        "author": "Yasuui",
+        "category": "development",
+        "description": "Production-grade SwiftUI macOS app development with design system patterns, state management, and AppKit interop.",
+        "tags": [
+          "swiftui",
+          "macos",
+          "development"
+        ],
+        "tested": "schema-only",
+        "tested_note": "Design patterns validated."
       }
     ]
   }
