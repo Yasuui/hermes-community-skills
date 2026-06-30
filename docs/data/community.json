@@ -4,7 +4,7 @@
   "description": "Generated community skill registry for Hermes Agent with explicit provenance and review status.",
   "repository": "https://github.com/Yasuui/hermes-community-skills",
   "website": "https://hermes-community-skills.vercel.app",
-  "source_hash": "ec744225859bf09841541be5e315a751fdf6097fa331b08c0b4745d7ae82ad5c",
+  "source_hash": "557837aa8947bf131bb02a1e3092d91af01030e1a53d5f6bbc919a936733a60e",
   "generated_from": [
     "skills/community/*/SKILL.md",
     "skills/community-overrides.json"
@@ -24,7 +24,7 @@
       "playwright-screen-recorder",
       "swiftui-macos-production"
     ],
-    "count": 12,
+    "count": 13,
     "manual_review_count": 9,
     "managed_count": 0,
     "built-in": [],
@@ -407,6 +407,45 @@
         "review_notes": [
           "creator-provenance"
         ],
+        "related_skills": []
+      },
+      {
+        "name": "hermes-tweet",
+        "title": "hermes-tweet",
+        "version": "0.1.6",
+        "category": "communication",
+        "description": "Search Twitter/X, read tweet replies, look up users, monitor tweets, export followers, and gate X actions through Xquik.",
+        "tags": [
+          "automation",
+          "hermes-agent",
+          "social-media",
+          "twitter",
+          "x",
+          "xquik"
+        ],
+        "license": "MIT",
+        "platforms": [],
+        "requires": [],
+        "type": "skill",
+        "status": "",
+        "maturity": "active",
+        "test_status": "schema-only",
+        "test_note": "Frontmatter and docs validated locally; external Xquik runtime not executed by this registry.",
+        "featured_tier": "standard",
+        "creator": {
+          "handle": "Xquik-dev",
+          "url": "https://github.com/Xquik-dev",
+          "verified": true,
+          "evidence": "Repository metadata in SKILL.md points to https://github.com/Xquik-dev/hermes-tweet."
+        },
+        "author": "Xquik",
+        "maintainer": "",
+        "upgraded_by": "",
+        "source_url": "https://github.com/Xquik-dev/hermes-tweet",
+        "repository_path": "skills/community/hermes-tweet/SKILL.md",
+        "install_url": "https://raw.githubusercontent.com/Yasuui/hermes-community-skills/main/skills/community/hermes-tweet/SKILL.md",
+        "manual_review": false,
+        "review_notes": [],
         "related_skills": []
       },
       {

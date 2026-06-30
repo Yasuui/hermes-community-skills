@@ -52,6 +52,18 @@
       "test_status": "schema-only",
       "test_note": "Frontmatter and docs validated locally; author is a persona label and needs manual attribution review."
     },
+    "hermes-tweet": {
+      "creator": {
+        "handle": "Xquik-dev",
+        "url": "https://github.com/Xquik-dev",
+        "verified": true,
+        "evidence": "Repository metadata in SKILL.md points to https://github.com/Xquik-dev/hermes-tweet."
+      },
+      "source_url": "https://github.com/Xquik-dev/hermes-tweet",
+      "maturity": "active",
+      "test_status": "schema-only",
+      "test_note": "Frontmatter and docs validated locally; external Xquik runtime not executed by this registry."
+    },
     "model-switch-cobuddy": {
       "maturity": "deprecated",
       "test_status": "not-applicable",
