@@ -4,36 +4,33 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="A generated Hermes community skill registry with clear provenance, review status, and static install commands.">
-  <meta name="keywords" content="Hermes, skills, community, vault, install, remove, agent, Yasuui">
   <meta name="author" content="Hermes Community Skills">
   <meta name="robots" content="index, follow">
   <meta property="og:title" content="Hermes Vault — Community Skills">
   <meta property="og:description" content="Generated community skill registry with clear provenance and review status.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://hermes-community-skills.vercel.app/">
-  <meta property="og:image" content="https://hermes-community-skills.vercel.app/assets/registry-preview.svg">
+  <meta property="og:image" content="https://raw.githubusercontent.com/Yasuui/hermes-community-skills/main/docs/assets/registry-banner.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Hermes Vault — Community Skills">
   <meta name="twitter:description" content="Generated community skill registry with clear provenance and review status.">
-  <meta name="twitter:image" content="https://hermes-community-skills.vercel.app/assets/registry-preview.svg">
+  <meta name="twitter:image" content="https://raw.githubusercontent.com/Yasuui/hermes-community-skills/main/docs/assets/registry-banner.png">
   <meta name="theme-color" content="#07080c">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
   <title>Hermes Vault — Community Skills</title>
-  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 </head>
-<body class="page page--community" data-page="community" data-catalog="/data/community.json" data-managed-label="Hermes-managed">
+<body class="page page--community" data-catalog="data/community.json">
   <header class="topbar">
     <div class="topbar__inner">
-      <a class="brand" href="/" aria-label="Hermes Vault home">
+      <a class="brand" href="./" aria-label="Hermes Vault home">
         <span class="brand__mark" aria-hidden="true">⚡</span>
         <span class="brand__text">Hermes Vault</span>
       </a>
       <nav class="tabs" aria-label="Skill catalog sections">
-        <a class="tab tab--active" href="/" aria-current="page">Community</a>
-        <a class="tab" href="/built-in/">Hermes-managed</a>
+        <a class="tab tab--active" href="./" aria-current="page">Community</a>
         <a class="tab" href="https://github.com/Yasuui/hermes-community-skills" target="_blank" rel="noopener noreferrer">GitHub</a>
         <span class="star-pill" data-github-stars hidden>Stars</span>
       </nav>
@@ -47,11 +44,11 @@
         <p class="hero__signal">Static · Provenance-aware · Review honest</p>
         <h1>Community skills with receipts.</h1>
         <p class="hero__lede">
-          This catalog is generated from `skills/community/*/SKILL.md` and an explicit provenance override file. Verified creators are labeled only when the repository has evidence; everything else is flagged for review.
+          A skill is marked verified only when the repository owner has attested its exact content by hash. Change one file and the build fails until it is reviewed again. Everything else is shown as unverified.
         </p>
         <div class="hero__actions">
           <a class="button button--primary" href="#community-title">Browse catalog</a>
-          <a class="button button--soft" href="/built-in/">See Hermes-managed</a>
+          <a class="button button--soft" href="https://github.com/Yasuui/hermes-community-skills#how-verification-works" target="_blank" rel="noopener noreferrer">How verification works</a>
         </div>
         <div class="hero__stats" aria-label="Community catalog stats">
           <article class="stat-card">
@@ -64,7 +61,7 @@
           </article>
           <article class="stat-card">
             <span id="statExtraValue" class="stat-card__value">—</span>
-            <span id="statExtraLabel" class="stat-card__label">Tested</span>
+            <span id="statExtraLabel" class="stat-card__label">Verified</span>
           </article>
         </div>
       </div>
@@ -72,11 +69,11 @@
       <aside class="hero__aside">
         <div class="note-card">
           <h2>What "tested" means</h2>
-          <p>Schema-only means the registry and docs shape were validated. Runtime claims appear only when a skill or override explicitly supports them.</p>
+          <p>Schema only means the metadata, file references and content checks passed. Nobody ran the skill. A runtime label needs a link to evidence.</p>
         </div>
         <div class="note-card note-card--soft">
           <h2>Trust model</h2>
-          <p>Creator, source URL, maturity, support status, and review gaps live in the detail dialog instead of being flattened into a noisy card.</p>
+          <p>Verified means the owner wrote it and reviewed this exact version. It does not mean the skill is safe for your machine. Read it before you install it.</p>
         </div>
       </aside>
     </section>
@@ -84,7 +81,7 @@
     <section class="trust-strip" aria-label="Catalog guarantees">
       <span class="trust-pill">Generated catalog</span>
       <span class="trust-pill">Manual-review flags</span>
-      <span class="trust-pill">Verified creator links only</span>
+      <span class="trust-pill">Hash-bound attestations</span>
       <span class="trust-pill">⌘K / Ctrl+K search</span>
     </section>
 
@@ -94,14 +91,14 @@
         <input id="searchInput" type="search" class="search__input" placeholder="Search community skills" autocomplete="off" spellcheck="false">
       </label>
       <button id="clearFilters" class="button button--ghost" type="button">Clear</button>
-      <div id="categoryFilters" class="chips" role="tablist" aria-label="Filter by category"></div>
+      <div id="categoryFilters" class="chips" role="group" aria-label="Filter by category"></div>
     </section>
 
     <section id="featuredSpotlight" class="panel panel--spotlight" aria-labelledby="featured-title">
       <div class="panel__header">
         <div>
-          <h2 id="featured-title">Start with the strongest picks</h2>
-          <p class="panel__subtle">Featured skills get a faster, more visual browse path before you drop into the full table.</p>
+          <h2 id="featured-title">Start here</h2>
+          <p class="panel__subtle">A short list picked by the maintainer.</p>
         </div>
       </div>
       <div id="featuredGrid" class="featured-grid"></div>
@@ -175,6 +172,6 @@
   </footer>
 
   <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true" hidden></div>
-  <script src="/app.js" defer></script>
+  <script src="app.js" defer></script>
 </body>
 </html>
