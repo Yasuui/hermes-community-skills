@@ -1,71 +1,25 @@
 {
-  "$schema": "https://example.invalid/hermes-community-overrides.schema.json",
   "featured": [
-    "playwright-screen-recorder",
     "browse-sh",
     "community-skills-marketplace",
     "daily-note-generator",
-    "nextjs-safe-parallel-work",
-    "swiftui-macos-production"
+    "playwright-screen-recorder"
   ],
   "skills": {
     "browse-sh": {
-      "creator": {
-        "handle": "browserbase",
-        "url": "https://github.com/browserbase",
-        "verified": true,
-        "evidence": "Browse.sh is presented as a Browserbase catalog, and the public Browserbase skills repository is https://github.com/browserbase/skills."
-      },
-      "source_url": "https://github.com/browserbase/skills",
-      "maturity": "external-project",
-      "test_status": "schema-only",
-      "test_note": "Frontmatter and docs validated locally; external browse.sh runtime not executed by this repo."
+      "maturity": "active",
+      "source_url": "https://github.com/browserbase/skills"
     },
     "community-skills-marketplace": {
-      "creator": {
-        "handle": "Yasuui",
-        "url": "https://github.com/Yasuui",
-        "verified": true,
-        "evidence": "author field in SKILL.md."
-      },
-      "maturity": "active",
-      "test_status": "schema-only"
+      "attestation": { "handle": "Yasuui", "sha256": "d0558629ec60d60b34b9d5e0190b8f3f910ae4efc6c0ac11ea22cdf2bd302df1" },
+      "maturity": "active"
     },
     "daily-note-generator": {
-      "creator": {
-        "handle": "Yasuui",
-        "url": "https://github.com/Yasuui",
-        "verified": true,
-        "evidence": "author field in SKILL.md."
-      },
-      "maturity": "active",
-      "test_status": "schema-only"
-    },
-    "evolve-bug-fix-may18": {
-      "maturity": "reference",
-      "test_status": "runtime",
-      "test_note": "Skill documents a verified production fix, but creator provenance is not declared in frontmatter."
+      "attestation": { "handle": "Yasuui", "sha256": "8ebc790c4956f952d1494e7dbb2d10b04cb7d7af65e10e180d5da5dfc50d0f21" },
+      "maturity": "active"
     },
     "hermes-admin-inspection": {
-      "maintainer": "manual-review",
-      "maturity": "active",
-      "test_status": "schema-only",
-      "test_note": "Frontmatter and docs validated locally; author is a persona label and needs manual attribution review."
-    },
-    "model-switch-cobuddy": {
-      "maturity": "deprecated",
-      "test_status": "not-applicable",
-      "test_note": "Historical reference only."
-    },
-    "sandbox-pressure-test": {
-      "maturity": "reference",
-      "test_status": "schema-only",
-      "test_note": "Protocol document only; no runtime validation claimed."
-    },
-    "trading-pulse": {
-      "maturity": "experimental",
-      "test_status": "schema-only",
-      "test_note": "Schema validated; paper-trading references are documented but not executed by this repo."
+      "maturity": "active"
     }
   }
 }
