@@ -1,107 +1,68 @@
-# Hermes Community Skills Registry
+# Hermes Community Skills
 
-![Hermes Community Skills animated banner](docs/assets/registry-banner.gif)
+A small registry of skills for [Hermes Agent](https://github.com/NousResearch/hermes-agent). A Python script validates the skills and generates the catalog. The point of the project is the trust rule: **a skill cannot call itself verified.**
 
-A static, provenance-aware registry for community Hermes skills.
+![Catalog page showing two verified skills and five unverified ones](docs/assets/community-desktop.png)
 
-The site is generated from the skill files in this repository. Public catalog data comes from `skills/community/*/SKILL.md` plus the explicit review and provenance overrides in `skills/community-overrides.json`. If creator attribution or runtime validation is not supported by repository evidence, the catalog leaves it blank or marks it for manual review.
+## How verification works
 
-Browse: https://hermes-community-skills.vercel.app
+A skill is marked verified only when all of these are true:
 
-Repository: https://github.com/Yasuui/hermes-community-skills
+1. `skills/community-overrides.json` has an attestation for it.
+2. The attestation names the repository owner, and the `author` in `SKILL.md` matches.
+3. The SHA-256 in the attestation matches every file in the skill folder.
 
-## Product Preview
+Change one byte in the folder and the build fails until the owner reviews the change and updates the hash. A `verified` field in a skill's own metadata is ignored. A folder that borrows another skill's name is rejected. [The tests](tests/test_build_catalog.py) cover each way of faking it.
 
-Desktop registry view:
+"Runtime tested" works the same way. It needs a link to evidence, and no skill has it today.
 
-![Hermes Community Skills desktop screenshot](docs/assets/community-desktop.png)
+## Install a skill
 
-Mobile registry view:
-
-![Hermes Community Skills mobile screenshot](docs/assets/community-mobile.png)
-
-Static preview artwork is also available at [`docs/assets/registry-banner.png`](docs/assets/registry-banner.png) and [`docs/assets/registry-preview.svg`](docs/assets/registry-preview.svg).
-
-## Current Status
-
-- Community catalog: generated from in-repo `SKILL.md` files.
-- Provenance: verified only when supported by frontmatter or an override with evidence.
-- Runtime status: shown per skill as `schema-only`, `runtime`, `not-tested`, or `not-applicable`.
-- Hermes-managed catalog: under reconstruction. The previous generated data mixed unresolved lookup errors with real names, so the managed page is intentionally empty until a trustworthy source is added.
-
-## Catalog Pipeline
-
-Run the generator whenever a community skill or override changes:
-
-```bash
-python3 scripts/build_catalog.py
-```
-
-Validate generated files are up to date:
-
-```bash
-python3 scripts/build_catalog.py --check
-```
-
-Generated outputs:
-
-- `skills/skills.json`: canonical community registry payload.
-- `docs/data/community.json`: static site mirror.
-
-Manual inputs:
-
-- `skills/community/<skill-name>/SKILL.md`: skill instructions and declared metadata.
-- `skills/community-overrides.json`: featured list, verified creator evidence, source URLs, maturity, test status, and manual review notes.
-
-## Metadata Discipline
-
-Community skills should declare as much of this frontmatter as they can support:
-
-```yaml
----
-name: my-skill
-description: "What the skill helps Hermes do"
-version: 1.0.0
-author: github-handle
-category: software-development
-tags: [testing, automation]
-license: MIT
-platforms: [macos, linux]
-requires:
-  - "Hermes Agent"
-tested: schema-only
-tested_note: "Frontmatter and docs validated; runtime not executed."
----
-```
-
-Do not invent attribution. If a skill came from an external project, put the verified creator/source evidence in `skills/community-overrides.json`. If the creator is unknown, leave it for manual review.
-
-## Installing a Community Skill
-
-Use the install command shown on the site, or install directly from the raw `SKILL.md` path:
+Read the skill first. Then:
 
 ```bash
 hermes skills install https://raw.githubusercontent.com/Yasuui/hermes-community-skills/main/skills/community/<skill-name>/SKILL.md
 ```
 
-Manual install remains possible:
+## Add a skill
 
 ```bash
-mkdir -p ~/.hermes/profiles/<profile>/skills/community
-cp -R skills/community/<skill-name> ~/.hermes/profiles/<profile>/skills/community/
+mkdir -p skills/community/my-skill
+cp SKILL_TEMPLATE.md skills/community/my-skill/SKILL.md
+pip install -r requirements-dev.txt
+python3 scripts/build_catalog.py    # validate and regenerate the catalog
+python3 -m pytest -q
 ```
 
-## Contributing
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the rules.
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). In short:
+## View the catalog
 
-1. Add or update `skills/community/<skill-name>/SKILL.md`.
-2. Add override evidence only when it is externally verifiable or directly supported by the skill file.
-3. Run `python3 scripts/build_catalog.py`.
-4. Open a PR with the regenerated JSON.
+There is no hosted site right now. Run it locally:
 
-Security reports should follow [SECURITY.md](SECURITY.md). Public issues are fine for normal bugs; do not disclose suspected malicious skills or leaked credentials publicly.
+```bash
+python3 -m http.server 8000 --directory docs
+```
+
+Open <http://localhost:8000>. It is plain HTML, CSS and JavaScript with no build step.
+
+## Limits
+
+- Verified means "the owner wrote this and reviewed this exact version". It does not mean safe, and it does not mean tested.
+- The build cannot tell who edited the attestation file. A pull request that changes it must be caught in review.
+- Skills by other people cannot be verified yet. They are listed as unverified.
+- The content checks catch common mistakes, not a determined attacker. See [SECURITY.md](SECURITY.md).
+
+## Layout
+
+| Path | What it is |
+|---|---|
+| `skills/community/` | The skills |
+| `skills/community-overrides.json` | Attestations, featured list, review notes |
+| `scripts/build_catalog.py` | Validator and generator |
+| `skills/skills.json`, `docs/data/community.json` | Generated. Do not edit. |
+| `docs/` | Static catalog page |
 
 ## License
 
-MIT, unless a specific skill declares a different license in its own metadata.
+MIT. A skill may declare its own license in its metadata.
