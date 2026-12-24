@@ -1,7 +1,7 @@
 ---
 name: swiftui-macos-production
 category: software-development
-description: Production-grade SwiftUI macOS app development — design systems, glassmorphism UI, MVVM architecture, navigation patterns, and Swift 6 compatibility for SaaS trading apps.
+description: Production-grade SwiftUI macOS app development — design systems, glassmorphism UI, MVVM architecture, navigation patterns, and Swift 6 compatibility.
 tags:
   - swiftui
   - macos
@@ -10,18 +10,17 @@ tags:
   - glassmorphism
   - mvvm
   - navigation
-  - saaas
   - production-polish
-version: "1.0"
+version: 1.1.0
 license: MIT
 platforms: [macos]
 tested: schema-only
-tested_note: Design and implementation patterns validated at documentation level.
+tested_note: Frontmatter validated. The Swift guidance was not compiled by this repo.
 ---
 
 # SwiftUI macOS Production Patterns
 
-Class-level skill for building production-grade SwiftUI macOS SaaS apps — covers design systems, component architecture, Swift 6 strict concurrency compliance, and common build pitfalls.
+Class-level skill for building production-grade SwiftUI macOS apps — covers design systems, component architecture, Swift 6 strict concurrency compliance, and common build pitfalls.
 
 ## When to Use
 
@@ -33,7 +32,7 @@ Class-level skill for building production-grade SwiftUI macOS SaaS apps — cove
 ## Core Architecture
 
 ### Design System (AppTheme)
-Central semantic design file at `APEX/Styles/AppTheme.swift` containing:
+One semantic design file, such as `Styles/AppTheme.swift`, containing:
 - **Color palette**: semantic names (`primary`, `accent`, `success`, `danger`, `warning`, `background`, `surface`, `border`, `textPrimary`, `textSecondary`, `textTertiary`, `gold`, `crimson`)
 - **Typography scale**: `display`, `headline`, `title`, `title2`, `title3`, `body`, `bodyBold`, `caption`, `caption2`, `code`, `codeBold`
 - **Spacing tokens**: `xs`, `sm`, `md`, `lg`, `xl`, `xxl`
@@ -60,8 +59,6 @@ Replaces tab-based layout with macOS-native `NavigationSplitView`:
 
 ### MVVM View Models
 `@MainActor ObservableObject` with `@Published` state:
-- `DashboardViewModel` — central coordinator
-- `StrategyEditorViewModel` — form state management
 - Clean separation of view vs. business logic
 
 ## Swift 6 Strict Concurrency Fixes (Common Errors)
@@ -69,17 +66,11 @@ Replaces tab-based layout with macOS-native `NavigationSplitView`:
 | Error | Fix |
 |-------|-----|
 | `async` call in `XCTAssertEqual` autoclosure | Extract to `let` binding before assertion |
-| `@Sendable` closure captures non-Sendable class | Mark fixture with `@unchecked Sendable` |
-| `@unchecked Sendable` on class decl rejected | Swift 5.9 rejects `@unchecked` on class declaration — use `extension ClassName: @unchecked Sendable {}` or suppress via compiler flags |
-| `KeychainWalletStore` reentrancy | `SecItem` callbacks cause reentrancy under actor isolation — use serial `DispatchQueue` + `NSLock` instead of actor, mark `@unchecked Sendable` |
-| `SendingRisksDataRace` on shared store | Shared `KeychainWalletStore` captured in closure crossing actor boundaries — route all access through `@MainActor`-isolated ViewModel |
-| `type 'CTFont' has no member 'system'` | Use `Font.system(size:weight:design:)` |
-| `Color(.systemBackground)` unresolved | Use `Color(uiColor: .systemBackground)` |
-| `configuration.label.frame(in:)` not measurable | Remove `.frame(maxWidth:)` on label |
+| `@Sendable` closure captures non-Sendable class | Make the type `Sendable` or isolate it to an actor. Use `@unchecked Sendable` only when a lock protects its state |
+| `Color(.systemBackground)` unresolved | That is a UIKit color. On macOS use `Color(nsColor: .windowBackgroundColor)` |
 | Same-module import fails | Remove `import ModuleName` for same target |
-| `ForEach` needs `Identifiable` | Add `id = UUID()` to struct + conform to `Identifiable` |
+| `ForEach` needs `Identifiable` | Conform to `Identifiable` with a stored, stable `id`. A computed `UUID()` breaks diffing |
 | Generic wrapper init mismatch | Store `@escaping () -> Content` closure, not `Content` |
-| `@State` property with computed init | Use `@State private var x: Type?` with computed getter instead |
 
 ## Production Checklist
 

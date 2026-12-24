@@ -1,7 +1,7 @@
 ---
 name: community-skills-marketplace
 description: Design, curate, secure, and ship a Hermes community skills marketplace with a polished skills.sh-style UX.
-version: 1.0.0
+version: 1.1.0
 author: Yasuui
 category: productivity
 tags:
@@ -17,6 +17,8 @@ platforms:
   - windows
 requires:
   - Hermes Agent v0.13.0+
+tested: schema-only
+tested_note: Frontmatter validated. This is written guidance with nothing to execute.
 ---
 
 # Community Skills Marketplace
@@ -38,7 +40,6 @@ Prefer a single source of truth for the public catalog:
 
 - `skills/skills.json` for registry metadata
 - `docs/data/community.json` for the public community payload when the static site needs a mirrored copy
-- `docs/skills/built-in/catalog.json` for Hermes-managed / packaged content
 - `SKILL.md` for each skill, with consistent frontmatter and a stable schema
 
 Keep community-authored and Hermes-managed catalogs separated in both data and UI. The front page should be community-only; managed content gets its own page or surface.
@@ -117,7 +118,7 @@ The site uses a table-first layout on desktop that must convert to stacked cards
 7. **Hero grid** (`1.7fr / 0.9fr`) collapses to `1fr` at ≤1080px so aside drops below copy.
 8. **Topbar tabs** wrap on mobile with `flex-wrap: wrap; width: 100%`.
 
-Always add `data-label` attributes in the JS row-creation functions (`createCommunityRow`, `createManagedRow`), not just in the CSS. The CSS reads `attr(data-label)` for the mobile label; if JS doesn't set the attribute, mobile users see blank labels.
+Always add `data-label` attributes where the rows are created in JS, not just in the CSS. The CSS reads `attr(data-label)` for the mobile label; if JS doesn't set the attribute, mobile users see blank labels.
 
 ## Pitfalls
 
@@ -125,12 +126,6 @@ Always add `data-label` attributes in the JS row-creation functions (`createComm
 - Do not mix session notes into public catalog records.
 - Do not let the featured list become a random grab bag.
 - Do not rely on presentation alone; validate the underlying files.
-- Do not hardcode `nth-child::before { content: 'Label' }` for mobile table labels — use `data-label` attributes on `<td>` elements and `content: attr(data-label)` in CSS. Hardcoded nth-child rules break when columns differ between community (6 cols) and managed (6 different cols) pages, and they conflict with the `attr()` approach.
+- Do not hardcode `nth-child::before { content: 'Label' }` for mobile table labels — use `data-label` attributes on `<td>` elements and `content: attr(data-label)` in CSS. Hardcoded nth-child rules break when two tables have different columns.
 - Do not put `min-width` on `.skills-table` unconditionally — it forces horizontal scroll on mobile. Wrap it in `@media (min-width: 760px)`.
-- Vercel deployments can diverge from git HEAD. When the live CSS/HTML differs from what is in the repo, download the live files first (`curl`) and use them as the source of truth before making edits.
-
-## References
-
-- `references/marketplace-patterns.md` for the curation and security checklist used in this repo.
-- `references/community-vs-managed-split.md` for the community-vs-managed catalog split, tested metadata rule, and removal UX pattern.
-- `references/mobile-responsive-table-card.md` for the table-to-card breakpoint strategy, data-label approach, and source-of-truth divergence pattern.
+- A live site can differ from git HEAD. Compare them before editing, then deploy only from git.

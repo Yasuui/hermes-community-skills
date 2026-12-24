@@ -2,14 +2,14 @@
 
 ## Active profile binding
 
-The active profile (e.g., `chief`) has its HOME directory bound into the Hermes tree:
+The active profile has its HOME directory bound into the Hermes tree:
 
 ```
 ~/.hermes/  → symlink/evaluates to
-~/.hermes/profiles/chief/home/.hermes/
+~/.hermes/profiles/<profile>/home/.hermes/
 ```
 
-This means `~/.hermes/profiles/chief/home` is the actual HOME for the active profile. Inside it you'll find:
+This means `~/.hermes/profiles/<profile>/home` is the actual HOME for the active profile. Inside it you'll find:
 - `.config/hermes/` (may appear under the HOME path)
 - `.local/` (bin, share, state)
 - Library/Caches, etc.
@@ -65,7 +65,7 @@ realpath ~/.hermes
 ls -1 ~/.hermes/profiles/
 
 # Active profile's real home
-ls -la ~/.hermes/profiles/chief/home
+ls -la ~/.hermes/profiles/<profile>/home
 ```
 
 ## File size norms (approx.)
