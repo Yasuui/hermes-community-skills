@@ -1,4 +1,4 @@
-# Provider fallback schema pitfall (May 2026)
+# Provider fallback schema pitfall
 
 ## Symptom
 Provider-specific `hermes chat --provider <name>` crashed with:
@@ -43,8 +43,8 @@ model:
 ```
 
 ## Validation sequence
-1. `hermes gateway restart --profile chief`
-2. `hermes fallback list --profile chief` (must print structured chain)
+1. `hermes gateway restart --profile <profile>`
+2. `hermes fallback list --profile <profile>` (must print structured chain)
 3. `hermes chat -q 'reply exactly OK' --quiet` multiple times
 4. Optional provider smoke tests:
    - `--provider nous -m deepseek/deepseek-v4-flash`

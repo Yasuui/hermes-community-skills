@@ -1,78 +1,61 @@
 ---
 name: daily-note-generator
-description: "Generates daily notes for wiki-llm with summary, tasks, focus, token usage, and model tracking"
-version: 1.1.0
+description: "Create today's Markdown note from a template without overwriting a note that already exists."
+version: 1.2.0
 author: Yasuui
 category: note-taking
-tags: [daily, wiki-llm, tracking, automation]
+tags: [daily, notes, tracking, automation]
 license: MIT
-platforms: [linux, macos, windows]
+platforms: [linux, macos]
 tested: schema-only
-tested_note: Frontmatter and docs validated; no runtime execution.
+tested_note: Frontmatter validated. The shell steps are not run by this repo's CI.
 requires:
-  - "Hermes Agent v0.13.0+"
+  - "bash"
 ---
 
-# Daily Note Generator Skill
+# Daily Note Generator
 
-This skill creates standardized daily notes for the wiki-llm system to track progress, token usage, models used, and tasks completed.
+Create one Markdown note per day with sections for a summary, tasks, focus and issues.
 
-## When to Use
+## When to use
 
-- Starting a daily work session and need a structured note template
-- Tracking token usage, models, and tasks over time
-- Maintaining a daily journal in wiki-llm format
-
-## Prerequisites
-
-- Hermes Agent v0.13.0+
-- A wiki-llm vault or daily notes directory configured
+- The user starts a work session and wants a structured note.
+- The user keeps a daily log of tasks, models or token usage.
 
 ## Steps
 
-### 1. Generate Date
+1. Pick the folder. Ask the user if `DAILY_NOTES_DIR` is not set.
 
-Uses current date in YYYY-MM-DD format.
+   ```bash
+   DAILY_DIR="${DAILY_NOTES_DIR:?set DAILY_NOTES_DIR to your notes folder}"
+   mkdir -p "$DAILY_DIR"
+   ```
 
-### 2. Create Note File
+2. Create the note. This copies `template.md` if there is one, uses a default if not, and never overwrites.
 
-Creates a markdown file in the configured daily notes directory:
+   ```bash
+   TODAY="$(date +%Y-%m-%d)"
+   NOTE="$DAILY_DIR/$TODAY.md"
+   if [ -e "$NOTE" ]; then
+     echo "exists: $NOTE"
+   elif [ -f "$DAILY_DIR/template.md" ]; then
+     sed "s/{{date}}/$TODAY/g" "$DAILY_DIR/template.md" > "$NOTE"
+   else
+     printf '# %s\n\n## Summary\n\n## Tasks\n\n- [ ] \n\n## Focus\n\n## Issues\n\n## Tomorrow\n' "$TODAY" > "$NOTE"
+   fi
+   ```
 
-```bash
-DAILY_DIR="${DAILY_NOTES_DIR:-$HOME/projects/wiki-llm/wiki/daily}"
-mkdir -p "$DAILY_DIR"
-```
+3. Fill in only what the user said or what the session shows. Leave unknown numbers, such as token usage, blank.
 
-### 3. Apply Template
-
-Uses the daily note template with placeholders for:
-- Date and metadata
-- Summary section
-- Tasks completed checklist
-- Focus areas
-- Metrics and usage tracking
-- Issues and resolutions
-- Plans for tomorrow
-- Notes and observations
-
-### 4. Verify
+## Verification
 
 ```bash
-ls -la "$DAILY_DIR/$(date +%Y-%m-%d).md"
+ls -l "$NOTE"
 ```
 
-## Configuration
-
-Override the daily notes directory with environment variable `DAILY_NOTES_DIR` or set in your profile's `config.yaml`.
-
-Default template location: `$DAILY_NOTES_DIR/template.md`
+Run step 2 again. It must print `exists:` and leave the note unchanged.
 
 ## Pitfalls
 
-- If `DAILY_NOTES_DIR` is not set, defaults to a wiki-llm vault path — verify it exists
-- Template must exist before first run; create one if missing
-- Daily note files are not auto-committed to git (manual step if versioning is desired)
-
-## License
-
-MIT — see repository LICENSE file.
+- The date comes from the machine's local time zone.
+- Notes are not committed to git. Do that yourself if you want history.

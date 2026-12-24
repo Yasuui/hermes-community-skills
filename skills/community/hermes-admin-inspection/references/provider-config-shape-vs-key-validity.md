@@ -1,4 +1,4 @@
-# Provider config shape vs key validity (May 2026)
+# Provider config shape vs key validity
 
 ## Why this matters
 Provider onboarding can fail for two different reasons that look similar in chat:
