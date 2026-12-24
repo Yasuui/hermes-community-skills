@@ -11,11 +11,9 @@
       "source_url": "https://github.com/browserbase/skills"
     },
     "community-skills-marketplace": {
-      "attestation": { "handle": "Yasuui", "sha256": "d0558629ec60d60b34b9d5e0190b8f3f910ae4efc6c0ac11ea22cdf2bd302df1" },
       "maturity": "active"
     },
     "daily-note-generator": {
-      "attestation": { "handle": "Yasuui", "sha256": "8ebc790c4956f952d1494e7dbb2d10b04cb7d7af65e10e180d5da5dfc50d0f21" },
       "maturity": "active"
     },
     "hermes-admin-inspection": {

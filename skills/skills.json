@@ -15,7 +15,7 @@
       "playwright-screen-recorder"
     ],
     "count": 7,
-    "manual_review_count": 5,
+    "manual_review_count": 7,
     "community": [
       {
         "name": "browse-sh",
@@ -86,15 +86,17 @@
         "creator": {
           "handle": "Yasuui",
           "url": "https://github.com/Yasuui",
-          "verified": true,
-          "evidence": "Attested by the repository owner for content sha256 d0558629ec60."
+          "verified": false,
+          "evidence": "Declared in SKILL.md, not verified."
         },
         "source_url": "",
         "repository_path": "skills/community/community-skills-marketplace/SKILL.md",
         "install_url": "https://raw.githubusercontent.com/Yasuui/hermes-community-skills/main/skills/community/community-skills-marketplace/SKILL.md",
         "content_sha256": "d0558629ec60d60b34b9d5e0190b8f3f910ae4efc6c0ac11ea22cdf2bd302df1",
-        "manual_review": false,
-        "review_notes": []
+        "manual_review": true,
+        "review_notes": [
+          "creator-provenance"
+        ]
       },
       {
         "name": "daily-note-generator",
@@ -124,15 +126,17 @@
         "creator": {
           "handle": "Yasuui",
           "url": "https://github.com/Yasuui",
-          "verified": true,
-          "evidence": "Attested by the repository owner for content sha256 8ebc790c4956."
+          "verified": false,
+          "evidence": "Declared in SKILL.md, not verified."
         },
         "source_url": "",
         "repository_path": "skills/community/daily-note-generator/SKILL.md",
         "install_url": "https://raw.githubusercontent.com/Yasuui/hermes-community-skills/main/skills/community/daily-note-generator/SKILL.md",
         "content_sha256": "8ebc790c4956f952d1494e7dbb2d10b04cb7d7af65e10e180d5da5dfc50d0f21",
-        "manual_review": false,
-        "review_notes": []
+        "manual_review": true,
+        "review_notes": [
+          "creator-provenance"
+        ]
       },
       {
         "name": "playwright-screen-recorder",

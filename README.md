@@ -2,7 +2,7 @@
 
 A small registry of skills for [Hermes Agent](https://github.com/NousResearch/hermes-agent). A Python script validates the skills and generates the catalog. The point of the project is the trust rule: **a skill cannot call itself verified.**
 
-![Catalog page showing two verified skills and five unverified ones](docs/assets/community-desktop.png)
+![Catalog page showing seven skills, none of them verified yet](docs/assets/community-desktop.png)
 
 ## How verification works
 
@@ -13,6 +13,8 @@ A skill is marked verified only when all of these are true:
 3. The SHA-256 in the attestation matches every file in the skill folder.
 
 Change one byte in the folder and the build fails until the owner reviews the change and updates the hash. A `verified` field in a skill's own metadata is ignored. A folder that borrows another skill's name is rejected. [The tests](tests/test_build_catalog.py) cover each way of faking it.
+
+No skill is verified today. To verify one, the owner reads it and adds an `attestation` with their handle and the `content_sha256` that the catalog lists for it, in a commit of their own.
 
 "Runtime tested" works the same way. It needs a link to evidence, and no skill has it today.
 

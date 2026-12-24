@@ -191,9 +191,8 @@ function normalizeSkill(skill) {
     title: cleanString(skill.title || skill.name),
     category: cleanString(skill.category),
     description: cleanString(skill.description),
-    author: cleanString(skill.author || ''),
     creator: {
-      handle: cleanString(creator.handle || skill.author || ''),
+      handle: cleanString(creator.handle || ''),
       url: cleanString(creator.url || ''),
       verified: creator.verified === true,
       evidence: cleanString(creator.evidence || '')
@@ -349,7 +348,7 @@ function matchesSearch(skill) {
     skill.name.toLowerCase().includes(needle) ||
     skill.category.toLowerCase().includes(needle) ||
     skill.description.toLowerCase().includes(needle) ||
-    skill.author.toLowerCase().includes(needle) ||
+    creatorLabel(skill).toLowerCase().includes(needle) ||
     skill.tags.some((tag) => tag.toLowerCase().includes(needle)) ||
     skill.tested.toLowerCase().includes(needle)
   );
